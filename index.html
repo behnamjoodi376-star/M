@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111026">
+  <title>Orbit — Playful Calculator</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    :root{color-scheme:dark;--ink:#f7f4ff;--muted:#a8a2c6;--panel:rgba(28,25,57,.76);--line:rgba(255,255,255,.1);--violet:#9b7bff;--pink:#ff82b7;--cyan:#73e5e0}
+    *{box-sizing:border-box} body{margin:0;min-height:100svh;display:grid;place-items:center;padding:28px 16px;background:radial-gradient(ellipse at 18% 15%,#453078 0,transparent 34%),radial-gradient(ellipse at 85% 80%,#164e62 0,transparent 32%),#111026;color:var(--ink);font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
+    body:before,body:after{content:"";position:fixed;border:1px solid rgba(255,255,255,.08);border-radius:50%;width:440px;height:440px;pointer-events:none}body:before{top:-270px;right:-110px}body:after{bottom:-330px;left:-140px;width:580px;height:580px}
+    .shell{width:min(100%,390px);position:relative}.top{display:flex;align-items:center;justify-content:space-between;margin:0 5px 16px}.brand{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.orb{width:30px;height:30px;border-radius:11px;background:linear-gradient(135deg,var(--pink),var(--violet) 55%,var(--cyan));box-shadow:0 0 25px #9b7bff66;position:relative}.orb:after{content:"";position:absolute;inset:8px;border:2px solid white;border-radius:50%}.tag{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+    .calculator{padding:22px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(40,35,76,.88),rgba(20,19,44,.88));box-shadow:0 28px 80px #05040f99,inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(22px)}
+    .display{height:142px;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;padding:10px 5px 22px;overflow:hidden}.expression{min-height:25px;color:var(--muted);font:13px 'DM Mono',monospace;letter-spacing:.04em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.value{font:clamp(38px,12vw,54px) 'DM Mono',monospace;letter-spacing:-.07em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 0 30px #a88aff44}.hint{font-size:10px;color:#777294;margin-top:8px;letter-spacing:.13em;text-transform:uppercase}
+    .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.key{height:66px;border:1px solid rgba(255,255,255,.07);border-radius:18px;background:rgba(255,255,255,.055);color:var(--ink);font:500 19px 'Space Grotesk',sans-serif;cursor:pointer;transition:transform .14s,background .14s,box-shadow .14s;box-shadow:inset 0 1px rgba(255,255,255,.035);-webkit-tap-highlight-color:transparent}.key:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}.key:active{transform:scale(.96)}.key:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.utility{color:#d6caff;background:rgba(155,123,255,.13)}.operator{color:#f5b5d1;background:rgba(255,130,183,.1);font-size:22px}.zero{grid-column:span 2;text-align:left;padding-left:25px}.equals{background:linear-gradient(135deg,#a17cff,#e47fb7);border:0;color:white;box-shadow:0 8px 25px #a17cff45;font-size:24px}.equals:hover{background:linear-gradient(135deg,#b095ff,#f18fc4);box-shadow:0 10px 30px #a17cff66}.footer{display:flex;justify-content:space-between;color:#777294;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:17px 5px 0}.spark{color:var(--cyan)}
+    @media(max-width:360px){.calculator{padding:16px}.keys{gap:8px}.key{height:60px;border-radius:15px}.display{height:128px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top"><div class="brand"><span class="orb"></span> Orbit</div><span class="tag">A little math magic</span></header>
+    <section class="calculator" aria-label="Calculator">
+      <div class="display" aria-live="polite" aria-atomic="true">
+        <div class="expression" id="expression">&nbsp;</div>
+        <div class="value" id="display">0</div>
+        <div class="hint">Your numbers, in orbit</div>
+      </div>
+      <div class="keys">
+        <button class="key utility" data-action="clear" aria-label="All clear">AC</button>
+        <button class="key utility" data-action="sign" aria-label="Change sign">±</button>
+        <button class="key utility" data-action="percent" aria-label="Percent">%</button>
+        <button class="key operator" data-op="/" aria-label="Divide">÷</button>
+        <button class="key" data-number="7">7</button><button class="key" data-number="8">8</button><button class="key" data-number="9">9</button><button class="key operator" data-op="*" aria-label="Multiply">×</button>
+        <button class="key" data-number="4">4</button><button class="key" data-number="5">5</button><button class="key" data-number="6">6</button><button class="key operator" data-op="-" aria-label="Subtract">−</button>
+        <button class="key" data-number="1">1</button><button class="key" data-number="2">2</button><button class="key" data-number="3">3</button><button class="key operator" data-op="+" aria-label="Add">+</button>
+        <button class="key zero" data-number="0">0</button><button class="key" data-action="decimal">.</button><button class="key equals" data-action="equals" aria-label="Equals">=</button>
+      </div>
+    </section>
+    <footer class="footer"><span><span class="spark">✦</span> Made for curious minds</span><span>⌨ Keyboard ready</span></footer>
+  </main>
+  <script>
+    (() => {
+      const display = document.querySelector('#display');
+      const expression = document.querySelector('#expression');
+      let current = '0', previous = null, operator = null, resetNext = false, justEvaluated = false;
+      const symbols = {'+':'+','-':'−','*':'×','/':'÷'};
+      const render = () => { display.textContent = current; expression.textContent = previous !== null && operator ? previous + ' ' + symbols[operator] : '\u00a0'; };
+      const format = n => { if (!Number.isFinite(n)) return 'Error'; const rounded = Number.parseFloat(n.toPrecision(11)); return String(rounded); };
+      const inputNumber = n => { if (current === 'Error' || resetNext || justEvaluated) { current = n; resetNext = false; justEvaluated = false; } else if (current.replace('-','').length < 13) current = current === '0' ? n : current + n; render(); };
+      const calculate = () => { const a = Number(previous), b = Number(current); let result; if (operator === '+') result = a+b; if (operator === '-') result = a-b; if (operator === '*') result = a*b; if (operator === '/') result = b === 0 ? NaN : a/b; current = format(result); previous = null; operator = null; resetNext = true; justEvaluated = true; render(); };
+      const chooseOperator = op => { if (current === 'Error') return; if (operator && !resetNext) calculate(); previous = current; operator = op; resetNext = true; justEvaluated = false; render(); };
+      const act = action => {
+        if (action === 'clear') { current='0'; previous=null; operator=null; resetNext=false; justEvaluated=false; }
+        else if (action === 'decimal') { if (resetNext || justEvaluated || current==='Error') { current='0.'; resetNext=false; justEvaluated=false; } else if (!current.includes('.')) current += '.'; }
+        else if (action === 'sign' && current !== '0' && current !== 'Error') current = current.startsWith('-') ? current.slice(1) : '-'+current;
+        else if (action === 'percent' && current !== 'Error') current = format(Number(current)/100);
+        else if (action === 'equals' && operator && previous !== null) calculate();
+        render();
+      };
+      document.querySelector('.keys').addEventListener('click', e => {
+        const button = e.target.closest('button'); if (!button) return;
+        if (button.dataset.number !== undefined) inputNumber(button.dataset.number);
+        else if (button.dataset.op) chooseOperator(button.dataset.op);
+        else if (button.dataset.action) act(button.dataset.action);
+      });
+      document.addEventListener('keydown', e => {
+        if (/^[0-9]$/.test(e.key)) inputNumber(e.key);
+        else if (['+','-','*','/'].includes(e.key)) chooseOperator(e.key);
+        else if (e.key === '.' || e.key === ',') act('decimal');
+        else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); act('equals'); }
+        else if (e.key === 'Escape' || e.key === 'Backspace') act('clear');
+        else if (e.key === '%') act('percent');
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
