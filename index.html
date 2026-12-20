@@ -1,80 +1,63 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111026">
-  <title>Orbit — Playful Calculator</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-    :root{color-scheme:dark;--ink:#f7f4ff;--muted:#a8a2c6;--panel:rgba(28,25,57,.76);--line:rgba(255,255,255,.1);--violet:#9b7bff;--pink:#ff82b7;--cyan:#73e5e0}
-    *{box-sizing:border-box} body{margin:0;min-height:100svh;display:grid;place-items:center;padding:28px 16px;background:radial-gradient(ellipse at 18% 15%,#453078 0,transparent 34%),radial-gradient(ellipse at 85% 80%,#164e62 0,transparent 32%),#111026;color:var(--ink);font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
-    body:before,body:after{content:"";position:fixed;border:1px solid rgba(255,255,255,.08);border-radius:50%;width:440px;height:440px;pointer-events:none}body:before{top:-270px;right:-110px}body:after{bottom:-330px;left:-140px;width:580px;height:580px}
-    .shell{width:min(100%,390px);position:relative}.top{display:flex;align-items:center;justify-content:space-between;margin:0 5px 16px}.brand{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.orb{width:30px;height:30px;border-radius:11px;background:linear-gradient(135deg,var(--pink),var(--violet) 55%,var(--cyan));box-shadow:0 0 25px #9b7bff66;position:relative}.orb:after{content:"";position:absolute;inset:8px;border:2px solid white;border-radius:50%}.tag{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
-    .calculator{padding:22px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(40,35,76,.88),rgba(20,19,44,.88));box-shadow:0 28px 80px #05040f99,inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(22px)}
-    .display{height:142px;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;padding:10px 5px 22px;overflow:hidden}.expression{min-height:25px;color:var(--muted);font:13px 'DM Mono',monospace;letter-spacing:.04em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.value{font:clamp(38px,12vw,54px) 'DM Mono',monospace;letter-spacing:-.07em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 0 30px #a88aff44}.hint{font-size:10px;color:#777294;margin-top:8px;letter-spacing:.13em;text-transform:uppercase}
-    .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.key{height:66px;border:1px solid rgba(255,255,255,.07);border-radius:18px;background:rgba(255,255,255,.055);color:var(--ink);font:500 19px 'Space Grotesk',sans-serif;cursor:pointer;transition:transform .14s,background .14s,box-shadow .14s;box-shadow:inset 0 1px rgba(255,255,255,.035);-webkit-tap-highlight-color:transparent}.key:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}.key:active{transform:scale(.96)}.key:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.utility{color:#d6caff;background:rgba(155,123,255,.13)}.operator{color:#f5b5d1;background:rgba(255,130,183,.1);font-size:22px}.zero{grid-column:span 2;text-align:left;padding-left:25px}.equals{background:linear-gradient(135deg,#a17cff,#e47fb7);border:0;color:white;box-shadow:0 8px 25px #a17cff45;font-size:24px}.equals:hover{background:linear-gradient(135deg,#b095ff,#f18fc4);box-shadow:0 10px 30px #a17cff66}.footer{display:flex;justify-content:space-between;color:#777294;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:17px 5px 0}.spark{color:var(--cyan)}
-    @media(max-width:360px){.calculator{padding:16px}.keys{gap:8px}.key{height:60px;border-radius:15px}.display{height:128px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e1b"><meta name="description" content="BourseVision — داشبورد پایش و تحلیل بازار سرمایه ایران">
+<title>BourseVision | پایانه بازار سرمایه</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#090e1b;--panel:#111a2b;--panel2:#151f33;--line:#243149;--muted:#91a0b8;--text:#edf3ff;--green:#29c995;--red:#ff6b78;--gold:#e8b85d;--blue:#6f9cff;--purple:#aa8cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#1b3150 0,transparent 38%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;font-size:14px}button,input,select{font:inherit}.wrap{max-width:1440px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:45px;height:45px;border-radius:14px;background:linear-gradient(140deg,#55d6b1,#477cff);display:grid;place-items:center;color:#071321;font-weight:900;font-size:24px;box-shadow:0 8px 30px #328eaa55}.brand h1{font-size:20px;margin:0;font-weight:800;letter-spacing:-.5px}.brand p{margin:2px 0 0;color:var(--muted);font-size:11px}.topright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pill,.btn{border:1px solid var(--line);border-radius:11px;padding:9px 13px;background:#111a2b;color:var(--text)}.live{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;background:var(--gold);border-radius:50%;box-shadow:0 0 12px #e8b85d88}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:8px 0 18px}.eyebrow{color:#7ea4ff;font-size:11px;font-weight:700;letter-spacing:.5px}.hero h2{font-size:23px;margin:4px 0}.hero p{margin:0;color:var(--muted);font-size:12px}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}.card{background:linear-gradient(145deg,#141f32,#101827);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0;box-shadow:0 12px 32px #0002}.statlabel{color:var(--muted);font-size:12px}.statvalue{font-size:22px;font-weight:800;margin:9px 0 3px;letter-spacing:-.5px}.statnote{font-size:11px;color:var(--muted)}.muted{color:var(--muted)}.layout{grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);align-items:start}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}.sectionhead h3{margin:0;font-size:15px}.sectionhead small{color:var(--muted);font-size:11px}.chartbox{height:245px;border-radius:12px;background:linear-gradient(180deg,#0e1726,#101a2b);border:1px solid #202d43;display:grid;place-items:center;color:var(--muted);text-align:center;padding:20px}.chartbox strong{display:block;color:#dce7fa;margin-bottom:6px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:right;padding:12px 9px;border-bottom:1px solid #202c40;font-size:12px}th{color:var(--muted);font-weight:500}td{font-weight:600}.tag{padding:4px 8px;border-radius:7px;background:#27344b;color:#b9c9e2;font-size:10px}.watchlist{margin-top:14px}.funds{grid-template-columns:repeat(3,minmax(0,1fr))}.fund{display:flex;align-items:center;justify-content:space-between;gap:8px}.fund b{font-size:13px}.fund span{display:block;color:var(--muted);font-size:11px;margin-top:3px}.fundicon{width:36px;height:36px;border-radius:11px;background:#24344b;display:grid;place-items:center;color:var(--gold);font-weight:800}.split{grid-template-columns:1fr 1fr}.allocation{display:flex;height:12px;border-radius:20px;overflow:hidden;background:#27344b;margin:14px 0}.allocation i:nth-child(1){width:40%;background:#5b91ff}.allocation i:nth-child(2){width:30%;background:#35c99a}.allocation i:nth-child(3){width:20%;background:#e8b85d}.allocation i:nth-child(4){width:10%;background:#9b83db}.legend{display:grid;grid-template-columns:1fr 1fr;gap:10px}.legend span{font-size:11px;color:var(--muted)}.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-left:6px}.notice{border:1px solid #66512a;background:#332a19;color:#f0d39a;padding:12px 14px;border-radius:12px;font-size:11px;line-height:1.9;margin-bottom:14px}.notice b{color:#ffe2a1}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{cursor:pointer;color:#dce8ff}.btn:hover{border-color:#648bd2}.primary{background:#315caa;border-color:#4776c7}.field{width:100%;background:#0b1422;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px;outline:none}.field:focus{border-color:#6f9cff}.formrow{display:flex;gap:8px}.formrow>*{min-width:0}.foot{color:#71819b;font-size:10px;text-align:center;padding:25px 0 8px}.up{color:var(--green)}.down{color:var(--red)}@media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.funds{grid-template-columns:1fr 1fr}}@media(max-width:560px){.wrap{padding:14px}.top{align-items:flex-start}.topright{justify-content:flex-end}.hero{display:block}.hero h2{font-size:20px}.stats{gap:9px}.card{padding:13px}.statvalue{font-size:18px}.funds,.split{grid-template-columns:1fr}.brand h1{font-size:17px}.pill{font-size:10px;padding:8px}.chartbox{height:190px}}
+</style>
 </head>
 <body>
-  <main class="shell">
-    <header class="top"><div class="brand"><span class="orb"></span> Orbit</div><span class="tag">A little math magic</span></header>
-    <section class="calculator" aria-label="Calculator">
-      <div class="display" aria-live="polite" aria-atomic="true">
-        <div class="expression" id="expression">&nbsp;</div>
-        <div class="value" id="display">0</div>
-        <div class="hint">Your numbers, in orbit</div>
-      </div>
-      <div class="keys">
-        <button class="key utility" data-action="clear" aria-label="All clear">AC</button>
-        <button class="key utility" data-action="sign" aria-label="Change sign">±</button>
-        <button class="key utility" data-action="percent" aria-label="Percent">%</button>
-        <button class="key operator" data-op="/" aria-label="Divide">÷</button>
-        <button class="key" data-number="7">7</button><button class="key" data-number="8">8</button><button class="key" data-number="9">9</button><button class="key operator" data-op="*" aria-label="Multiply">×</button>
-        <button class="key" data-number="4">4</button><button class="key" data-number="5">5</button><button class="key" data-number="6">6</button><button class="key operator" data-op="-" aria-label="Subtract">−</button>
-        <button class="key" data-number="1">1</button><button class="key" data-number="2">2</button><button class="key" data-number="3">3</button><button class="key operator" data-op="+" aria-label="Add">+</button>
-        <button class="key zero" data-number="0">0</button><button class="key" data-action="decimal">.</button><button class="key equals" data-action="equals" aria-label="Equals">=</button>
-      </div>
-    </section>
-    <footer class="footer"><span><span class="spark">✦</span> Made for curious minds</span><span>⌨ Keyboard ready</span></footer>
-  </main>
-  <script>
-    (() => {
-      const display = document.querySelector('#display');
-      const expression = document.querySelector('#expression');
-      let current = '0', previous = null, operator = null, resetNext = false, justEvaluated = false;
-      const symbols = {'+':'+','-':'−','*':'×','/':'÷'};
-      const render = () => { display.textContent = current; expression.textContent = previous !== null && operator ? previous + ' ' + symbols[operator] : '\u00a0'; };
-      const format = n => { if (!Number.isFinite(n)) return 'Error'; const rounded = Number.parseFloat(n.toPrecision(11)); return String(rounded); };
-      const inputNumber = n => { if (current === 'Error' || resetNext || justEvaluated) { current = n; resetNext = false; justEvaluated = false; } else if (current.replace('-','').length < 13) current = current === '0' ? n : current + n; render(); };
-      const calculate = () => { const a = Number(previous), b = Number(current); let result; if (operator === '+') result = a+b; if (operator === '-') result = a-b; if (operator === '*') result = a*b; if (operator === '/') result = b === 0 ? NaN : a/b; current = format(result); previous = null; operator = null; resetNext = true; justEvaluated = true; render(); };
-      const chooseOperator = op => { if (current === 'Error') return; if (operator && !resetNext) calculate(); previous = current; operator = op; resetNext = true; justEvaluated = false; render(); };
-      const act = action => {
-        if (action === 'clear') { current='0'; previous=null; operator=null; resetNext=false; justEvaluated=false; }
-        else if (action === 'decimal') { if (resetNext || justEvaluated || current==='Error') { current='0.'; resetNext=false; justEvaluated=false; } else if (!current.includes('.')) current += '.'; }
-        else if (action === 'sign' && current !== '0' && current !== 'Error') current = current.startsWith('-') ? current.slice(1) : '-'+current;
-        else if (action === 'percent' && current !== 'Error') current = format(Number(current)/100);
-        else if (action === 'equals' && operator && previous !== null) calculate();
-        render();
-      };
-      document.querySelector('.keys').addEventListener('click', e => {
-        const button = e.target.closest('button'); if (!button) return;
-        if (button.dataset.number !== undefined) inputNumber(button.dataset.number);
-        else if (button.dataset.op) chooseOperator(button.dataset.op);
-        else if (button.dataset.action) act(button.dataset.action);
-      });
-      document.addEventListener('keydown', e => {
-        if (/^[0-9]$/.test(e.key)) inputNumber(e.key);
-        else if (['+','-','*','/'].includes(e.key)) chooseOperator(e.key);
-        else if (e.key === '.' || e.key === ',') act('decimal');
-        else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); act('equals'); }
-        else if (e.key === 'Escape' || e.key === 'Backspace') act('clear');
-        else if (e.key === '%') act('percent');
-      });
-      render();
-    })();
-  </script>
-</body>
-</html>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">B</div><div><h1>BourseVision</h1><p>پایانه هوشمند پایش بازار سرمایه ایران</p></div></div>
+ <div class="topright"><div class="pill" id="marketState">وضعیت بازار: در انتظار داده</div><div class="live"><i class="dot" id="liveDot"></i><span id="clock">--:--:--</span><span>به‌روزرسانی رابط: هر ۱ ثانیه</span></div></div>
+</header>
+<section class="hero"><div><div class="eyebrow">داشبورد سرمایه‌گذاری · افق ۲ تا ۵ سال</div><h2>نمای کلی بازار بورس ایران</h2><p>ریسک‌پذیری متوسط · تمرکز بر سهام بنیادی و صندوق‌های متنوع</p></div><div class="actions"><button class="btn" id="refreshBtn">↻ بررسی دوباره داده</button><button class="btn" id="settingsBtn">تنظیم منبع داده</button></div></section>
+<div class="notice"><b>وضعیت اتصال داده:</b> هنوز منبع قیمت زنده به این داشبورد متصل نشده است. برای جلوگیری از نمایش اطلاعات ساختگی، قیمت‌ها و شاخص‌ها تا زمان اتصال API معتبر خالی می‌مانند. ساعت و وضعیت رابط هر ثانیه تازه می‌شود؛ سرعت داده بازار تابع سرویس تأمین‌کننده است.</div>
+<section class="grid stats">
+ <article class="card"><div class="statlabel">شاخص کل</div><div class="statvalue" id="indexAll">—</div><div class="statnote" id="indexAllChange">منتظر دریافت داده معتبر</div></article>
+ <article class="card"><div class="statlabel">شاخص هم‌وزن</div><div class="statvalue" id="indexEqual">—</div><div class="statnote" id="indexEqualChange">منتظر دریافت داده معتبر</div></article>
+ <article class="card"><div class="statlabel">ارزش معاملات خرد</div><div class="statvalue" id="tradeValue">—</div><div class="statnote">اطلاعات پس از اتصال منبع نمایش داده می‌شود</div></article>
+ <article class="card"><div class="statlabel">ورود / خروج پول حقیقی</div><div class="statvalue" id="realMoney">—</div><div class="statnote">اطلاعات پس از اتصال منبع نمایش داده می‌شود</div></article>
+</section>
+<div class="grid layout">
+ <main>
+  <section class="card"><div class="sectionhead"><h3>روند شاخص کل</h3><small id="chartStamp">داده تاریخی در دسترس نیست</small></div><div class="chartbox"><div><strong>هنوز داده‌ای برای ترسیم نمودار دریافت نشده</strong>پس از اتصال API، نمودار شاخص و بازه‌های زمانی فعال می‌شوند.</div></div></section>
+  <section class="card watchlist"><div class="sectionhead"><h3>دیده‌بان سهام</h3><small>فهرست پیگیری اولیه</small></div><div class="tablewrap"><table><thead><tr><th>نماد</th><th>شرکت</th><th>آخرین قیمت</th><th>تغییر</th><th>وضعیت تحلیل</th></tr></thead><tbody id="stocks"><tr><td>فملی</td><td>ملی مس ایران</td><td>—</td><td>—</td><td><span class="tag">در انتظار داده</span></td></tr><tr><td>فولاد</td><td>فولاد مبارکه</td><td>—</td><td>—</td><td><span class="tag">در انتظار داده</span></td></tr><tr><td>فارس</td><td>صنایع پتروشیمی خلیج فارس</td><td>—</td><td>—</td><td><span class="tag">در انتظار داده</span></td></tr><tr><td>وبملت</td><td>بانک ملت</td><td>—</td><td>—</td><td><span class="tag">در انتظار داده</span></td></tr><tr><td>شپنا</td><td>پالایش نفت اصفهان</td><td>—</td><td>—</td><td><span class="tag">در انتظار داده</span></td></tr></tbody></table></div></section>
+  <section class="card watchlist"><div class="sectionhead"><h3>صندوق‌های قابل بررسی</h3><small>قیمت و NAV نیازمند داده به‌روز</small></div><div class="grid funds">
+   <div class="fund"><div><b>عیار · طلا</b><span>پوشش بخشی از ریسک تورم</span></div><div class="fundicon">Au</div></div>
+   <div class="fund"><div><b>طلا · لوتوس</b><span>صندوق مبتنی بر طلا</span></div><div class="fundicon">Au</div></div>
+   <div class="fund"><div><b>کهربا · طلا</b><span>صندوق مبتنی بر طلا</span></div><div class="fundicon">Au</div></div>
+   <div class="fund"><div><b>یاقوت آگاه</b><span>درآمد ثابت</span></div><div class="fundicon">٪</div></div>
+   <div class="fund"><div><b>حامی مفید</b><span>درآمد ثابت</span></div><div class="fundicon">٪</div></div>
+   <div class="fund"><div><b>اطلس مفید</b><span>سهامی</span></div><div class="fundicon">↗</div></div>
+  </div></section>
+ </main>
+ <aside class="grid">
+  <section class="card"><div class="sectionhead"><h3>ترکیب هدف پیشنهادی</h3><small>سناریوی اولیه</small></div><div class="allocation"><i></i><i></i><i></i><i></i></div><div class="legend"><span><i style="background:#5b91ff"></i>سهام و سهامی · ۴۰٪</span><span><i style="background:#35c99a"></i>درآمد ثابت · ۳۰٪</span><span><i style="background:#e8b85d"></i>طلا · ۲۰٪</span><span><i style="background:#9b83db"></i>نقد · ۱۰٪</span></div><p class="muted" style="font-size:10px;line-height:1.9">این درصدها صرفاً الگوی بررسی هستند؛ نه تخصیص شخصی قطعی یا توصیه خرید.</p></section>
+  <section class="card"><div class="sectionhead"><h3>نبض بازار</h3><small>پس از اتصال داده</small></div><div class="statlabel">ارزش صف‌های خرید / فروش</div><div class="statvalue">—</div><hr style="border:0;border-top:1px solid var(--line);margin:13px 0"><div class="statlabel">تعداد نمادهای مثبت / منفی</div><div class="statvalue">—</div><div class="statnote">منبع داده متصل نیست</div></section>
+  <section class="card"><div class="sectionhead"><h3>تنظیمات پایش</h3><small>قابل تغییر</small></div><label class="statlabel" for="risk">سطح ریسک</label><select class="field" id="risk"><option>متوسط</option><option>کم</option><option>زیاد</option></select><label class="statlabel" for="horizon" style="display:block;margin-top:12px">افق سرمایه‌گذاری</label><select class="field" id="horizon"><option>۲ تا ۵ سال</option><option>۶ تا ۱۸ ماه</option><option>کمتر از ۶ ماه</option></select><label class="statlabel" for="api" style="display:block;margin-top:12px">نشانی API بازار (اختیاری)</label><input class="field" id="api" placeholder="https://your-provider.example/api/market"><p class="muted" style="font-size:10px;line-height:1.8">API باید JSON با ساختار مستند ارائه کند. کلید محرمانه را در این صفحه عمومی وارد نکنید؛ اتصال امن نیازمند سرور واسط است.</p><div class="actions"><button class="btn primary" id="saveSettings">ذخیره تنظیمات</button></div></section>
+  <section class="card"><div class="sectionhead"><h3>آخرین وضعیت دریافت</h3></div><div class="statlabel">آخرین تلاش</div><div id="lastFetch" style="margin:5px 0 12px;font-size:12px">هنوز انجام نشده</div><div class="statlabel">وضعیت منبع</div><div id="sourceStatus" style="margin-top:5px;font-size:12px;color:var(--gold)">بدون اتصال</div></section>
+ </aside>
+</div>
+<footer class="foot">BourseVision · ابزار پایش و تحلیل اطلاعات عمومی بازار · تصمیم سرمایه‌گذاری با بررسی مستقل و پذیرش ریسک انجام شود.</footer>
+</div>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+ function tick(){const d=new Date();$('clock').textContent=new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(d);}
+ function marketStatus(){const d=new Date();const day=d.getDay();const mins=d.getHours()*60+d.getMinutes();const open=day>=6&&day<=3&&mins>=9*60&&mins<12*60+30;$('marketState').textContent=open?'ساعات معمول بازار تهران':'خارج از ساعات معمول معاملات';$('liveDot').style.background=open?'#29c995':'#e8b85d';}
+ async function refresh(){const endpoint=localStorage.getItem('bv_api')||'';$('lastFetch').textContent=new Intl.DateTimeFormat('fa-IR',{dateStyle:'short',timeStyle:'medium'}).format(new Date());if(!endpoint){$('sourceStatus').textContent='بدون اتصال؛ داده زنده موجود نیست';return;}try{const res=await fetch(endpoint,{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);const data=await res.json();$('sourceStatus').textContent='پاسخ API دریافت شد؛ قالب داده نیازمند تطبیق با سرویس‌دهنده است';if(data.index&&data.index.all!==undefined)$('indexAll').textContent=fa(data.index.all);if(data.index&&data.index.equal!==undefined)$('indexEqual').textContent=fa(data.index.equal);if(data.tradeValue!==undefined)$('tradeValue').textContent=fa(data.tradeValue);if(data.realMoney!==undefined)$('realMoney').textContent=fa(data.realMoney);if(Array.isArray(data.stocks)){ $('stocks').innerHTML=data.stocks.map(s=>'<tr><td>'+safe(s.symbol)+'</td><td>'+safe(s.name||'')+'</td><td>'+ (s.price==null?'—':fa(s.price))+'</td><td>'+ (s.change==null?'—':safe(String(s.change)))+'</td><td><span class="tag">داده دریافتی</span></td></tr>').join('');}}catch(e){$('sourceStatus').textContent='خطا در دریافت API: '+e.message;}}
+ function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ $('saveSettings').addEventListener('click',()=>{localStorage.setItem('bv_api',$('api').value.trim());localStorage.setItem('bv_risk',$('risk').value);localStorage.setItem('bv_horizon',$('horizon').value);refresh();});
+ $('refreshBtn').addEventListener('click',refresh);$('settingsBtn').addEventListener('click',()=>$('api').focus());
+ $('api').value=localStorage.getItem('bv_api')||'';$('risk').value=localStorage.getItem('bv_risk')||'متوسط';$('horizon').value=localStorage.getItem('bv_horizon')||'۲ تا ۵ سال';
+ tick();marketStatus();refresh();setInterval(()=>{tick();marketStatus();},1000);setInterval(refresh,1000);
+})();
+</script>
+</body></html>
