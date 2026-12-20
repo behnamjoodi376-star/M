@@ -63,7 +63,7 @@ tbody tr{transition:background .2s}tbody tr:hover{background:#d8b36a0c}
 <div class="wrap">
 <header class="top">
  <div class="brand"><div class="logo">B</div><div><h1>Behnjex</h1><p>پایانه هوشمند پایش بازار سرمایه ایران</p></div></div>
- <div class="topright"><div class="pill" id="marketState">وضعیت بازار: در انتظار داده</div><div class="live"><i class="dot" id="liveDot"></i><span id="clock">--:--:--</span><span>به‌روزرسانی رابط: هر ۱ ثانیه</span></div></div>
+ <div class="topright"><div class="pill" id="marketState">وضعیت بازار: در انتظار داده</div><div class="live"><i class="dot" id="liveDot"></i><span id="clock">--:--:--</span><span>به‌روزرسانی داده: هر ۶۰ ثانیه</span></div></div>
 </header>
 <section class="hero"><div><div class="eyebrow">داشبورد سرمایه‌گذاری · افق ۲ تا ۵ سال</div><h2>نمای کلی بازار بورس ایران</h2><p>ریسک‌پذیری متوسط · تمرکز بر سهام بنیادی و صندوق‌های متنوع</p></div><div class="actions"><button class="btn" id="refreshBtn">↻ بررسی دوباره داده</button><button class="btn" id="settingsBtn">تنظیم منبع داده</button></div></section>
 <div class="notice"><b>وضعیت اتصال داده:</b> هنوز منبع قیمت زنده به این داشبورد متصل نشده است. برای جلوگیری از نمایش اطلاعات ساختگی، قیمت‌ها و شاخص‌ها تا زمان اتصال API معتبر خالی می‌مانند. ساعت و وضعیت رابط هر ثانیه تازه می‌شود؛ سرعت داده بازار تابع سرویس تأمین‌کننده است.</div>
@@ -106,7 +106,7 @@ tbody tr{transition:background .2s}tbody tr:hover{background:#d8b36a0c}
  $('saveSettings').addEventListener('click',()=>{localStorage.setItem('bv_api',$('api').value.trim());localStorage.setItem('bv_risk',$('risk').value);localStorage.setItem('bv_horizon',$('horizon').value);refresh();});
  $('refreshBtn').addEventListener('click',refresh);$('settingsBtn').addEventListener('click',()=>$('api').focus());
  $('api').value=localStorage.getItem('bv_api')||'';$('risk').value=localStorage.getItem('bv_risk')||'متوسط';$('horizon').value=localStorage.getItem('bv_horizon')||'۲ تا ۵ سال';
- tick();marketStatus();refresh();setInterval(()=>{tick();marketStatus();},1000);setInterval(refresh,1000);
+ tick();marketStatus();refresh();setInterval(()=>{tick();marketStatus();},1000);setInterval(refresh,60000);
 })();
 </script>
 </body></html>
