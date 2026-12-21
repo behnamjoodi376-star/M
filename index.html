@@ -57,13 +57,40 @@ tbody tr{transition:background .2s}tbody tr:hover{background:#d8b36a0c}
 @media(max-width:560px){.wrap{padding:12px}.top{padding:12px;border-radius:16px}.brand h1{font-size:19px}.hero h2{font-size:22px}.card{border-radius:16px}.stats .card{min-height:118px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 
+
+/* Behnjex AI chat */
+.ai-launch{display:inline-flex;align-items:center;gap:9px;border:1px solid #d8b36a88;border-radius:14px;padding:9px 14px;color:#f6e5bd;background:linear-gradient(135deg,#26354b,#171f30);cursor:pointer;font-weight:800;box-shadow:0 0 22px #d8b36a20;transition:.25s}
+.ai-launch:hover{transform:translateY(-2px);box-shadow:0 0 28px #d8b36a45}
+.ai-gem{width:27px;height:27px;border-radius:10px;display:grid;place-items:center;color:#111827;background:linear-gradient(145deg,#fff0b9,#c79b50);font-size:18px;box-shadow:0 0 16px #e7c77b66}
+.ai-overlay{position:fixed;inset:0;z-index:50;background:#030711c9;backdrop-filter:blur(13px);display:none;align-items:center;justify-content:center;padding:18px}
+.ai-overlay.open{display:flex;animation:aiFade .25s ease}
+.ai-panel{width:min(760px,100%);height:min(790px,92vh);display:flex;flex-direction:column;border:1px solid #d8b36a66;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 90% 0,#34435b 0,transparent 40%),linear-gradient(145deg,#121d2e,#080e19);box-shadow:0 30px 100px #000b;animation:aiEnter .48s cubic-bezier(.2,.8,.2,1)}
+.ai-head{display:flex;align-items:center;justify-content:space-between;padding:17px 19px;border-bottom:1px solid #d8b36a33}
+.ai-head-left{display:flex;align-items:center;gap:11px}.ai-avatar{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#fff0b9,#b8893d);color:#101827;font-size:24px;box-shadow:0 0 24px #d8b36a44}
+.ai-head h3{margin:0;font-size:15px;color:#f5e5bd}.ai-head small{color:#9eacc0;font-size:11px}
+.ai-close{width:36px;height:36px;border:1px solid #526078;border-radius:11px;background:#1b283b;color:#fff;font-size:20px;cursor:pointer}
+.ai-messages{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:13px}
+.ai-msg{max-width:88%;padding:12px 15px;border-radius:16px;line-height:1.9;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;animation:aiMsg .25s ease}
+.ai-msg.bot{align-self:flex-start;background:#1b2a40;border:1px solid #52617a55;border-top-right-radius:5px}
+.ai-msg.user{align-self:flex-end;background:linear-gradient(135deg,#72582e,#3c3324);border:1px solid #d8b36a66;border-top-left-radius:5px}
+.ai-compose{padding:14px;border-top:1px solid #d8b36a33;display:flex;gap:9px;background:#0b1320cc}
+.ai-input{flex:1;min-width:0;resize:none;max-height:110px;border:1px solid #394b64;border-radius:13px;background:#111d2d;color:#fff;padding:12px;font:inherit;outline:none}
+.ai-input:focus{border-color:#d8b36a;box-shadow:0 0 0 3px #d8b36a18}
+.ai-send{border:0;border-radius:13px;padding:0 19px;background:linear-gradient(135deg,#f0d28d,#b98c45);color:#15120b;font-weight:800;cursor:pointer}
+.ai-send:disabled{opacity:.55;cursor:wait}
+.ai-hint{padding:0 18px 12px;color:#8391a6;font-size:10px}
+@keyframes aiFade{from{opacity:0}to{opacity:1}}
+@keyframes aiEnter{from{opacity:0;transform:translateY(35px) scale(.94);filter:blur(8px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes aiMsg{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){.ai-overlay{padding:0}.ai-panel{height:100dvh;width:100%;border-radius:0}.ai-launch{padding:7px 9px;font-size:11px}.ai-head{padding:13px}.ai-messages{padding:14px}.ai-msg{max-width:94%}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
  <div class="brand"><div class="logo">B</div><div><h1>Behnjex</h1><p>پایانه هوشمند پایش بازار سرمایه ایران</p></div></div>
- <div class="topright"><div class="pill" id="marketState">وضعیت بازار: در انتظار داده</div><div class="live"><i class="dot" id="liveDot"></i><span id="clock">--:--:--</span><span>به‌روزرسانی داده: هر ۶۰ ثانیه</span></div></div>
+ <div class="topright"><button class="ai-launch" id="openAI" type="button"><span class="ai-gem">✦</span><span>Behnjex AI</span></button><div class="pill" id="marketState">وضعیت بازار: در انتظار داده</div><div class="live"><i class="dot" id="liveDot"></i><span id="clock">--:--:--</span><span>به‌روزرسانی داده: هر ۶۰ ثانیه</span></div></div>
 </header>
 <section class="hero"><div><div class="eyebrow">داشبورد سرمایه‌گذاری · افق ۲ تا ۵ سال</div><h2>نمای کلی بازار بورس ایران</h2><p>ریسک‌پذیری متوسط · تمرکز بر سهام بنیادی و صندوق‌های متنوع</p></div><div class="actions"><button class="btn" id="refreshBtn">↻ بررسی دوباره داده</button><button class="btn" id="settingsBtn">تنظیم منبع داده</button></div></section>
 <div class="notice"><b>وضعیت اتصال داده:</b> هنوز منبع قیمت زنده به این داشبورد متصل نشده است. برای جلوگیری از نمایش اطلاعات ساختگی، قیمت‌ها و شاخص‌ها تا زمان اتصال API معتبر خالی می‌مانند. ساعت و وضعیت رابط هر ثانیه تازه می‌شود؛ سرعت داده بازار تابع سرویس تأمین‌کننده است.</div>
@@ -93,6 +120,14 @@ tbody tr{transition:background .2s}tbody tr:hover{background:#d8b36a0c}
   <section class="card"><div class="sectionhead"><h3>آخرین وضعیت دریافت</h3></div><div class="statlabel">آخرین تلاش</div><div id="lastFetch" style="margin:5px 0 12px;font-size:12px">هنوز انجام نشده</div><div class="statlabel">وضعیت منبع</div><div id="sourceStatus" style="margin-top:5px;font-size:12px;color:var(--gold)">بدون اتصال</div></section>
  </aside>
 </div>
+<section class="ai-overlay" id="aiOverlay" aria-hidden="true">
+ <div class="ai-panel" role="dialog" aria-modal="true" aria-label="گفت‌وگو با Behnjex AI">
+  <div class="ai-head"><div class="ai-head-left"><div class="ai-avatar">✦</div><div><h3>Behnjex AI</h3><small>دستیار هوشمند تحلیل بازار سرمایه</small></div></div><button class="ai-close" id="closeAI" aria-label="بستن">×</button></div>
+  <div class="ai-messages" id="aiMessages"><div class="ai-msg bot">سلام. من دستیار هوشمند Behnjex هستم. درباره مفاهیم بازار، نمادها و داده‌های در دسترس سؤال بپرس. اگر داده زنده‌ای متصل نباشد، آن را شفاف اعلام می‌کنم.</div></div>
+  <div class="ai-hint">پاسخ‌ها جایگزین بررسی مستقل و تصمیم‌گیری مسئولانه نیستند.</div>
+  <form class="ai-compose" id="aiForm"><textarea class="ai-input" id="aiInput" rows="1" maxlength="4000" placeholder="پیامت را بنویس..."></textarea><button class="ai-send" id="aiSend" type="submit">ارسال</button></form>
+ </div>
+</section>
 <footer class="foot">Behnjex · ابزار پایش و تحلیل اطلاعات عمومی بازار · تصمیم سرمایه‌گذاری با بررسی مستقل و پذیرش ریسک انجام شود.</footer>
 </div>
 <script>
@@ -106,6 +141,28 @@ tbody tr{transition:background .2s}tbody tr:hover{background:#d8b36a0c}
  $('saveSettings').addEventListener('click',()=>{localStorage.setItem('bv_api',$('api').value.trim());localStorage.setItem('bv_risk',$('risk').value);localStorage.setItem('bv_horizon',$('horizon').value);refresh();});
  $('refreshBtn').addEventListener('click',refresh);$('settingsBtn').addEventListener('click',()=>$('api').focus());
  $('api').value=localStorage.getItem('bv_api')||'';$('risk').value=localStorage.getItem('bv_risk')||'متوسط';$('horizon').value=localStorage.getItem('bv_horizon')||'۲ تا ۵ سال';
+
+ const overlay=$('aiOverlay'), messagesBox=$('aiMessages'), aiInput=$('aiInput'), aiForm=$('aiForm'), aiSend=$('aiSend');
+ let chatHistory=[];
+ function openAI(){overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');setTimeout(()=>aiInput.focus(),180);}
+ function closeAI(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');}
+ function addMessage(role,content){const el=document.createElement('div');el.className='ai-msg '+(role==='user'?'user':'bot');el.textContent=content;messagesBox.appendChild(el);messagesBox.scrollTop=messagesBox.scrollHeight;return el;}
+ $('openAI').addEventListener('click',openAI);$('closeAI').addEventListener('click',closeAI);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)closeAI();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))closeAI();});
+ aiForm.addEventListener('submit',async e=>{
+  e.preventDefault();const prompt=aiInput.value.trim();if(!prompt||aiSend.disabled)return;
+  addMessage('user',prompt);chatHistory.push({role:'user',content:prompt});aiInput.value='';aiSend.disabled=true;aiSend.textContent='...';
+  const pending=addMessage('assistant','در حال دریافت پاسخ...');
+  try{
+   const res=await fetch('https://behnjex-api.alisanjooui9.workers.dev/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:chatHistory.slice(-20)})});
+   const data=await res.json();if(!res.ok||!data.success)throw new Error(data.error||'خطا در ارتباط با سرویس هوش مصنوعی');
+   pending.textContent=data.answer;chatHistory.push({role:'assistant',content:data.answer});
+  }catch(err){pending.textContent='ارتباط با هوش مصنوعی برقرار نشد: '+err.message+'\nلطفاً اتصال سرویس را بررسی کن.';chatHistory.pop();}
+  finally{aiSend.disabled=false;aiSend.textContent='ارسال';messagesBox.scrollTop=messagesBox.scrollHeight;aiInput.focus();}
+ });
+ aiInput.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();aiForm.requestSubmit();}});
+ 
  tick();marketStatus();refresh();setInterval(()=>{tick();marketStatus();},1000);setInterval(refresh,60000);
 })();
 </script>
