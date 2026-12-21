@@ -84,6 +84,56 @@ tbody tr{transition:background .2s}tbody tr:hover{background:#d8b36a0c}
 @keyframes aiMsg{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:560px){.ai-overlay{padding:0}.ai-panel{height:100dvh;width:100%;border-radius:0}.ai-launch{padding:7px 9px;font-size:11px}.ai-head{padding:13px}.ai-messages{padding:14px}.ai-msg{max-width:94%}}
 
+
+/* Refined masculine luxury direction */
+.ai-launch{
+ position:relative;isolation:isolate;overflow:hidden;gap:11px;padding:9px 17px;
+ border:1px solid #b99a5c;border-radius:12px;
+ background:linear-gradient(125deg,#202a32 0%,#111820 52%,#283326 100%);
+ color:#ead9b2;font-size:12px;letter-spacing:.25px;
+ box-shadow:0 8px 24px #0008,inset 0 1px #ffffff18;
+}
+.ai-launch:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,transparent 20%,#ffffff17 48%,transparent 72%);transform:translateX(120%);animation:luxSweep 5s ease-in-out infinite}
+.ai-launch:after{content:"";position:absolute;inset:3px;border:1px solid #d7bd8050;border-radius:9px;pointer-events:none}
+.ai-launch:hover{border-color:#f0d69a;box-shadow:0 10px 30px #b99a5c30,inset 0 1px #ffffff25}
+.ai-gem{width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,#f2dfae,#b38b4c 60%,#80602e);color:#101820;box-shadow:0 0 18px #c7a66550;font-size:19px;animation:gemFloat 3.8s ease-in-out infinite}
+.ai-overlay{background:radial-gradient(ellipse at 50% 0,#27372c66,transparent 50%),#02060bdc;backdrop-filter:blur(18px)}
+.ai-panel{
+ position:relative;isolation:isolate;width:min(800px,100%);height:min(820px,93vh);
+ border:1px solid #9e8554;border-radius:19px;
+ background:linear-gradient(145deg,#141b20 0%,#0b1116 48%,#101a18 100%);
+ box-shadow:0 35px 110px #000d,0 0 55px #b28e4a13,inset 0 1px #ffffff13;
+}
+.ai-panel:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.25;background:linear-gradient(120deg,transparent 15%,#d7bd8010 48%,transparent 75%),radial-gradient(circle at 88% 12%,#6c805322,transparent 32%)}
+.ai-head{padding:18px 22px;border-bottom:1px solid #a88b5544;background:linear-gradient(90deg,#182126,#10171a 55%,#1a211b)}
+.ai-avatar{width:45px;height:45px;border-radius:12px;background:linear-gradient(145deg,#f1dfb1,#b18a4c 58%,#72552c);color:#111820;box-shadow:0 5px 22px #c4a2633a;position:relative}
+.ai-avatar:after{content:"";position:absolute;inset:-5px;border:1px solid #c4a26345;border-radius:15px;animation:avatarRing 3s ease-in-out infinite}
+.ai-head h3{font-size:16px;letter-spacing:.3px;color:#f0dfb7}
+.ai-head small{color:#8f9b95}
+.ai-close{background:#182126;border-color:#48544d;color:#c7cfc8;transition:.2s}
+.ai-close:hover{background:#332a1c;border-color:#b99a5c;color:#f4dfb1;transform:rotate(90deg)}
+.ai-messages{padding:24px;background:radial-gradient(ellipse at 50% 0,#1b292633,transparent 60%)}
+.ai-msg{font-size:13px;line-height:2;border-radius:13px;box-shadow:0 7px 20px #0003}
+.ai-msg.bot{background:linear-gradient(145deg,#1a2528,#151d20);border:1px solid #52605755;border-right:2px solid #a88b55;color:#e2e6df;border-top-right-radius:4px}
+.ai-msg.user{background:linear-gradient(135deg,#3a3428,#242b27);border:1px solid #a88b5577;border-left:2px solid #d0ae6a;color:#f1e5cb;border-top-left-radius:4px}
+.ai-compose{padding:16px 18px 18px;background:linear-gradient(180deg,#0c1316,#111a1b);border-top:1px solid #a88b5544}
+.ai-input{background:#151e20;border:1px solid #46544b;border-radius:12px;color:#f1f0e9}
+.ai-input::placeholder{color:#849087}
+.ai-input:focus{border-color:#c5a66a;box-shadow:0 0 0 3px #c5a66a16}
+.ai-send{min-width:88px;background:linear-gradient(135deg,#e5d09c,#a98142);border:1px solid #f0dba8;border-radius:11px;box-shadow:0 5px 18px #0005;transition:.2s}
+.ai-send:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.ai-hint{color:#78857e;padding-bottom:13px}
+@keyframes luxSweep{0%,65%{transform:translateX(120%)}85%,100%{transform:translateX(-120%)}}
+@keyframes gemFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(4deg)}}
+@keyframes avatarRing{0%,100%{transform:scale(1);opacity:.35}50%{transform:scale(1.08);opacity:.8}}
+@media(max-width:560px){
+ .ai-launch{padding:7px 10px;gap:7px}
+ .ai-panel{height:100dvh;border-radius:0;border-left:0;border-right:0}
+ .ai-head{padding:14px 16px}
+ .ai-messages{padding:16px}
+ .ai-compose{padding:12px}
+}
+
 </style>
 </head>
 <body>
