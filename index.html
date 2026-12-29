@@ -67,6 +67,25 @@ tbody tr{transition:background .2s}tbody tr:hover{background:#d8b36a0c}
 .market-board .asset-time{display:block;color:#8492a6;font-size:9px;font-weight:400;margin-top:3px}
 @media(max-width:560px){#marketBoards{grid-template-columns:1fr!important}.market-board{padding:12px}}
 
+
+/* Workspace layout */
+.workspace-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-areas:"symbols chart" "notes pulse";gap:16px;align-items:stretch}
+.symbols-panel{grid-area:symbols;min-height:440px}.chart-panel{grid-area:chart;min-height:440px}.notes-panel{grid-area:notes;min-height:260px}.pulse-panel{grid-area:pulse;min-height:260px}
+.panel-kicker{display:block;color:#bba16c;font-size:9px;font-weight:800;letter-spacing:1.8px;margin-bottom:5px}
+.sectionhead h3{margin:0}.live-chip,.chart-live,.note-lock{display:inline-flex;align-items:center;gap:7px;color:#a8b4b1;font-size:10px;border:1px solid #53605455;border-radius:20px;padding:6px 9px;background:#101a19}
+.live-chip i,.chart-live i{width:6px;height:6px;border-radius:50%;background:#48d6a5;box-shadow:0 0 10px #48d6a5;animation:goldPulse 2s infinite}
+.symbol-tabs{display:flex;gap:7px;margin:12px 0}.symbol-tab{border:1px solid #3a493f;background:#101a1d;color:#aebbb2;border-radius:9px;padding:8px 15px;cursor:pointer;transition:.25s}.symbol-tab.active,.symbol-tab:hover{background:linear-gradient(135deg,#d9bd7d,#9d7840);border-color:#e7d29d;color:#111a19;box-shadow:0 5px 18px #d8b36a22}
+.symbol-search{display:flex;align-items:center;gap:8px;background:#0b1418;border:1px solid #33443e;border-radius:11px;padding:0 11px;margin-bottom:10px;color:#c5a66a}.symbol-search input{width:100%;border:0;outline:0;background:transparent;color:#f5f1e7;padding:11px 0;font:inherit;font-size:12px}
+.symbol-table-wrap{max-height:270px;overflow:auto}.symbol-table th{position:sticky;top:0;background:#111b20;z-index:1}.symbol-table th,.symbol-table td{padding:10px 7px;font-size:11px}.symbol-table tbody tr{cursor:pointer}.symbol-table tbody tr.selected{background:#d8b36a13;box-shadow:inset -2px 0 #d8b36a}.symbol-table .asset-time{font-size:9px}.panel-foot,.chart-bottom,.notes-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#829187;font-size:9px;margin-top:12px}
+.mini-action{border:1px solid #59634d;background:#17221e;color:#e3d1a5;border-radius:8px;padding:6px 10px;cursor:pointer}
+.chart-asset{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border:1px solid #34463e;border-radius:13px;background:linear-gradient(100deg,#111c20,#1a2420);margin:14px 0 10px}.chart-asset strong{display:block;color:#f3e5c4;font-size:16px}.chart-asset small{display:block;color:#8e9b91;font-size:10px;margin-top:3px}.chart-asset>b{font-size:17px;color:#e9d39e}
+.chart-stage{height:250px;position:relative;overflow:hidden;border:1px solid #2d4039;border-radius:13px;background:linear-gradient(180deg,#0b1518,#101a1d)}.chart-gridlines{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 61px,#ffffff0b 62px),repeating-linear-gradient(to right,transparent 0,transparent 119px,#ffffff08 120px)}.chart-stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.chart-empty{position:absolute;inset:0;display:grid;place-items:center;color:#718078;font-size:11px;pointer-events:none}.chart-bottom{margin-top:10px}
+.notes-area{width:100%;height:155px;resize:vertical;border:1px solid #35473e;border-radius:12px;background:linear-gradient(145deg,#0b1417,#111c1b);padding:14px;color:#e9e5d9;outline:none;font:inherit;font-size:12px;line-height:2}.notes-area:focus{border-color:#b99a5c;box-shadow:0 0 0 3px #d8b36a14}.notes-area::placeholder{color:#65736c}
+.pulse-orb{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#151c18;background:linear-gradient(145deg,#f1dfb1,#9f7a3d);box-shadow:0 0 20px #c5a66a33;animation:gemFloat 3s infinite}.pulse-main{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0}.pulse-main>div{border:1px solid #34443d;border-radius:12px;padding:14px;background:#101a1b}.pulse-main small{display:block;color:#91a096;font-size:10px}.pulse-main strong{display:block;color:#f0dfb6;font-size:25px;margin-top:6px}.pulse-divider{height:1px;background:linear-gradient(90deg,transparent,#9c845344,transparent);margin:12px 0}.pulse-row{display:flex;justify-content:space-between;gap:8px;padding:8px 1px;color:#a6b0a7;font-size:11px}.pulse-row b{color:#e9d6a8}.pulse-tip{margin-top:9px;padding:10px;border-radius:10px;background:#d8b36a0b;color:#87938b;font-size:9px;line-height:1.9}
+.ai-dock{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px 18px;border:1px solid #b99a5c66;border-radius:17px;background:linear-gradient(105deg,#17211e,#111a1d 55%,#24251d);box-shadow:0 15px 40px #0005,inset 0 1px #ffffff12;position:relative;overflow:hidden}.ai-dock:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 20%,#fff1 48%,transparent 70%);transform:translateX(120%);animation:luxSweep 7s infinite}.ai-dock-orbit{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#f4e3b4,#9c783e);color:#111a18;font-size:23px;box-shadow:0 0 24px #d8b36a33;animation:gemFloat 3s infinite}.ai-dock-copy{flex:1}.ai-dock-copy strong{display:block;color:#f0dfb7;font-size:14px}.ai-dock-copy small{display:block;color:#89968d;font-size:10px;margin-top:3px}.ai-dock-button{position:relative;z-index:1;border:1px solid #e8d39e;border-radius:10px;padding:10px 15px;background:linear-gradient(130deg,#ead59e,#a47e42);color:#121914;font-weight:800;cursor:pointer}.ai-dock-button span{margin-right:8px}
+@media(max-width:850px){.workspace-grid{grid-template-columns:1fr;grid-template-areas:"symbols" "chart" "notes" "pulse"}.symbols-panel,.chart-panel{min-height:unset}.symbol-table-wrap{max-height:300px}}
+@media(max-width:560px){.workspace-grid{gap:11px}.card{padding:13px}.chart-stage{height:210px}.ai-dock{padding:12px;gap:10px}.ai-dock-copy small{max-width:180px;line-height:1.7}.ai-dock-button{padding:9px 10px;font-size:10px}.symbol-tabs{gap:5px}.symbol-tab{flex:1;padding:8px 5px;font-size:11px}}
+
 /* Behnjex AI chat */
 .ai-launch{display:inline-flex;align-items:center;gap:9px;border:1px solid #d8b36a88;border-radius:14px;padding:9px 14px;color:#f6e5bd;background:linear-gradient(135deg,#26354b,#171f30);cursor:pointer;font-weight:800;box-shadow:0 0 22px #d8b36a20;transition:.25s}
 .ai-launch:hover{transform:translateY(-2px);box-shadow:0 0 28px #d8b36a45}
@@ -153,43 +172,41 @@ tbody tr{transition:background .2s}tbody tr:hover{background:#d8b36a0c}
 </header>
 <section class="hero"><div><div class="eyebrow">داشبورد آموزشی · آشنایی با داده‌های بازار</div><h2>نمای کلی بازار بورس ایران</h2><p>نمایش اطلاعات عمومی بازار؛ بدون توصیه خرید یا فروش</p></div><div class="actions"><button class="btn" id="refreshBtn">↻ بررسی دوباره داده</button><button class="btn" id="settingsBtn">تنظیم منبع داده</button></div></section>
 <div class="notice"><b>وضعیت دریافت داده:</b> داشبورد برای دریافت اطلاعات بازار به سرور Behnjex متصل می‌شود. نتیجه آخرین درخواست در بخش وضعیت منبع داده نمایش داده می‌شود. اگر منبع داده پاسخ ندهد، از نمایش مقادیر ساختگی خودداری می‌شود.</div>
-<section class="grid stats">
- <article class="card"><div class="statlabel">شاخص کل</div><div class="statvalue" id="indexAll">—</div><div class="statnote" id="indexAllChange">منتظر دریافت داده معتبر</div></article>
- <article class="card"><div class="statlabel">شاخص هم‌وزن</div><div class="statvalue" id="indexEqual">—</div><div class="statnote" id="indexEqualChange">منتظر دریافت داده معتبر</div></article>
- <article class="card"><div class="statlabel">ارزش معاملات خرد</div><div class="statvalue" id="tradeValue">—</div><div class="statnote">داده تجمیعی حقیقی/حقوقی هنوز متصل نیست</div></article>
- <article class="card"><div class="statlabel">ورود / خروج پول حقیقی</div><div class="statvalue" id="realMoney">—</div><div class="statnote">اطلاعات پس از اتصال منبع نمایش داده می‌شود</div></article>
-</section>
 
-<section class="card watchlist" id="liveMarkets" style="margin-bottom:14px">
- <div class="sectionhead"><h3>بازارهای جهانی و داخلی · داده Tindex</h3><small id="marketUpdated">در انتظار دریافت</small></div>
- <div class="grid funds" id="marketBoards">
-  <div class="card"><div class="statlabel">بازار ارز</div><div class="muted">در حال دریافت داده…</div></div>
-  <div class="card"><div class="statlabel">طلا و سکه</div><div class="muted">در حال دریافت داده…</div></div>
-  <div class="card"><div class="statlabel">رمزارز</div><div class="muted">در حال دریافت داده…</div></div>
- </div>
- <p class="muted" id="marketDataNote" style="font-size:10px;line-height:1.9;margin:12px 2px 0">زمان به‌روزرسانی هر دارایی جداگانه نمایش داده می‌شود؛ همه قیمت‌ها لزوماً لحظه‌ای نیستند.</p>
+<section class="workspace-grid">
+ <section class="card symbols-panel">
+  <div class="sectionhead"><div><span class="panel-kicker">MARKET WATCH</span><h3>دیده‌بان نمادها</h3></div><span class="live-chip"><i></i> داده Tindex</span></div>
+  <div class="symbol-tabs" id="symbolTabs">
+   <button class="symbol-tab active" data-board="currency">ارز</button><button class="symbol-tab" data-board="gold">طلا و سکه</button><button class="symbol-tab" data-board="crypto">رمزارز</button>
+  </div>
+  <div class="symbol-search"><span>⌕</span><input id="marketSearch" placeholder="جست‌وجوی نماد..." autocomplete="off"></div>
+  <div class="tablewrap symbol-table-wrap"><table class="symbol-table"><thead><tr><th>دارایی</th><th>قیمت</th><th>تغییر</th></tr></thead><tbody id="symbolRows"><tr><td colspan="3" class="muted">در حال دریافت داده…</td></tr></tbody></table></div>
+  <div class="panel-foot"><span id="marketUpdated">در انتظار دریافت</span><button class="mini-action" id="refreshBtn">↻ بروزرسانی</button></div>
+ </section>
+ <section class="card chart-panel">
+  <div class="sectionhead"><div><span class="panel-kicker">LIVE CHART</span><h3>نمودار تغییرات</h3></div><span class="chart-live"><i></i> نمای داده دریافتی</span></div>
+  <div class="chart-asset"><div><strong id="chartAssetName">—</strong><small id="chartAssetMeta">یک دارایی از دیده‌بان انتخاب کن</small></div><b id="chartAssetPrice">—</b></div>
+  <div class="chart-stage"><div class="chart-gridlines"></div><svg id="assetChart" viewBox="0 0 720 250" preserveAspectRatio="none" role="img" aria-label="نمودار تغییرات دارایی"><path id="chartArea" d="" fill="url(#chartFill)"></path><path id="chartLine" d="" fill="none" stroke="#d8b36a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d8b36a" stop-opacity=".28"/><stop offset="1" stop-color="#d8b36a" stop-opacity="0"/></linearGradient></defs></svg><div class="chart-empty" id="chartEmpty">برای این دارایی دادهٔ نموداری موجود نیست.</div></div>
+  <div class="chart-bottom"><span>منبع: Tindex</span><span id="chartPointCount">نمودار بر اساس نقاط دریافتی</span></div>
+ </section>
+ <section class="card notes-panel">
+  <div class="sectionhead"><div><span class="panel-kicker">PRIVATE NOTES</span><h3>یادداشت‌های من</h3></div><span class="note-lock">◈ ذخیره روی همین دستگاه</span></div>
+  <textarea id="marketNotes" class="notes-area" maxlength="5000" placeholder="یادداشت، نکته یا موردی که می‌خواهی بعداً بررسی کنی…"></textarea>
+  <div class="notes-bottom"><span id="notesStatus">ذخیره خودکار فعال است</span><span id="notesCount">۰ / ۵۰۰۰</span></div>
+ </section>
+ <section class="card pulse-panel">
+  <div class="sectionhead"><div><span class="panel-kicker">MARKET PULSE</span><h3>نبض بازار</h3></div><span class="pulse-orb">✦</span></div>
+  <div class="pulse-main"><div><small>دارایی‌های دریافت‌شده</small><strong id="pulseCount">—</strong></div><div><small>دسته‌های فعال</small><strong id="pulseBoards">—</strong></div></div>
+  <div class="pulse-divider"></div>
+  <div class="pulse-row"><span>بهترین تغییر ثبت‌شده</span><b id="pulseBest">—</b></div>
+  <div class="pulse-row"><span>کمترین تغییر ثبت‌شده</span><b id="pulseWorst">—</b></div>
+  <div class="pulse-tip">این بخش فقط داده‌های دریافتی را خلاصه می‌کند و توصیه معاملاتی ارائه نمی‌دهد.</div>
+ </section>
 </section>
-
-<div class="grid layout">
- <main>
-  <section class="card"><div class="sectionhead"><h3>روند شاخص کل</h3><small id="chartStamp">داده تاریخی در دسترس نیست</small></div><div class="chartbox"><div><strong>هنوز داده‌ای برای ترسیم نمودار دریافت نشده</strong>پس از اتصال API، نمودار شاخص و بازه‌های زمانی فعال می‌شوند.</div></div></section>
-  <section class="card watchlist"><div class="sectionhead"><h3>دیده‌بان تمام نمادها</h3><small id="stockCount">در انتظار دریافت فهرست کامل بازار</small></div><div class="formrow" style="margin-bottom:12px"><input class="field" id="stockSearch" placeholder="جست‌وجوی نماد یا نام شرکت..."><select class="field" id="stockSort" style="max-width:170px"><option value="symbol">مرتب‌سازی: نماد</option><option value="change">بیشترین تغییر</option><option value="price">بالاترین قیمت</option></select></div><div class="tablewrap"><table><thead><tr><th>نماد</th><th>شرکت</th><th>آخرین قیمت</th><th>تغییر (درصد)</th><th>وضعیت تحلیل</th></tr></thead><tbody id="stocks"><tr><td colspan="5" class="muted">برای نمایش همه نمادها، API باید فهرست کامل بورس و فرابورس را ارسال کند.</td></tr></tbody></table></div></section>
-  <section class="card watchlist"><div class="sectionhead"><h3>صندوق‌های قابل بررسی</h3><small>قیمت و NAV نیازمند داده به‌روز</small></div><div class="grid funds">
-   <div class="fund"><div><b>عیار · طلا</b><span>پوشش بخشی از ریسک تورم</span></div><div class="fundicon">Au</div></div>
-   <div class="fund"><div><b>طلا · لوتوس</b><span>صندوق مبتنی بر طلا</span></div><div class="fundicon">Au</div></div>
-   <div class="fund"><div><b>کهربا · طلا</b><span>صندوق مبتنی بر طلا</span></div><div class="fundicon">Au</div></div>
-   <div class="fund"><div><b>یاقوت آگاه</b><span>درآمد ثابت</span></div><div class="fundicon">٪</div></div>
-   <div class="fund"><div><b>حامی مفید</b><span>درآمد ثابت</span></div><div class="fundicon">٪</div></div>
-   <div class="fund"><div><b>اطلس مفید</b><span>سهامی</span></div><div class="fundicon">↗</div></div>
-  </div></section>
- </main>
- <aside class="grid">
-  <section class="card"><div class="sectionhead"><h3>ترکیب هدف پیشنهادی</h3><small>سناریوی اولیه</small></div><div class="allocation"><i></i><i></i><i></i><i></i></div><div class="legend"><span><i style="background:#5b91ff"></i>سهام و سهامی · ۴۰٪</span><span><i style="background:#35c99a"></i>درآمد ثابت · ۳۰٪</span><span><i style="background:#e8b85d"></i>طلا · ۲۰٪</span><span><i style="background:#9b83db"></i>نقد · ۱۰٪</span></div><p class="muted" style="font-size:10px;line-height:1.9">این درصدها صرفاً الگوی بررسی هستند؛ نه تخصیص شخصی قطعی یا توصیه خرید.</p></section>
-  <section class="card"><div class="sectionhead"><h3>نبض بازار</h3><small>پس از اتصال داده</small></div><div class="statlabel">ارزش صف‌های خرید / فروش</div><div class="statvalue">—</div><hr style="border:0;border-top:1px solid var(--line);margin:13px 0"><div class="statlabel">تعداد نمادهای مثبت / منفی</div><div class="statvalue">—</div><div class="statnote">منبع داده متصل نیست</div></section>
-  <section class="card"><div class="sectionhead"><h3>تنظیمات پایش</h3><small>قابل تغییر</small></div><label class="statlabel" for="risk">سطح ریسک</label><select class="field" id="risk"><option>متوسط</option><option>کم</option><option>زیاد</option></select><label class="statlabel" for="horizon" style="display:block;margin-top:12px">افق سرمایه‌گذاری</label><select class="field" id="horizon"><option>۲ تا ۵ سال</option><option>۶ تا ۱۸ ماه</option><option>کمتر از ۶ ماه</option></select><label class="statlabel" style="display:block;margin-top:12px">درگاه امن داده بازار</label><p class="muted" style="font-size:10px;line-height:1.9">دریافت اطلاعات از سرور واسط Behnjex انجام می‌شود؛ نشانی منبع و تنظیمات محرمانه در مرورگر عمومی ذخیره نمی‌شوند.</p><div class="actions"><button class="btn primary" id="saveSettings">ذخیره تنظیمات</button></div></section>
-  <section class="card"><div class="sectionhead"><h3>آخرین وضعیت دریافت</h3></div><div class="statlabel">آخرین تلاش</div><div id="lastFetch" style="margin:5px 0 12px;font-size:12px">هنوز انجام نشده</div><div class="statlabel">وضعیت منبع</div><div id="sourceStatus" style="margin-top:5px;font-size:12px;color:var(--gold)">بدون اتصال</div></section>
- </aside>
-</div>
+<section class="ai-dock">
+ <div class="ai-dock-orbit"><span>✦</span></div><div class="ai-dock-copy"><strong>Behnjex AI</strong><small>دستیار هوشمند برای بررسی داده‌ها و یادداشت‌ها</small></div>
+ <button class="ai-dock-button" id="openAI" type="button">شروع گفتگو <span>↗</span></button>
+</section>
 <section class="ai-overlay" id="aiOverlay" aria-hidden="true">
  <div class="ai-panel" role="dialog" aria-modal="true" aria-label="گفت‌وگو با Behnjex AI">
   <div class="ai-head"><div class="ai-head-left"><div class="ai-avatar">✦</div><div><h3>Behnjex AI</h3><small>دستیار هوشمند تحلیل بازار سرمایه</small></div></div><button class="ai-close" id="closeAI" aria-label="بستن">×</button></div>
@@ -206,29 +223,54 @@ tbody tr{transition:background .2s}tbody tr:hover{background:#d8b36a0c}
  const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
  function tick(){const d=new Date();$('clock').textContent=new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(d);}
  function marketStatus(){const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tehran',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const p={};parts.forEach(x=>p[x.type]=x.value);const day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday);const mins=Number(p.hour)*60+Number(p.minute);const open=(day===6||day<=3)&&mins>=9*60&&mins<12*60+30;$('marketState').textContent=open?'ساعات معمول بازار تهران':'خارج از ساعات معمول معاملات';$('liveDot').style.background=open?'#29c995':'#e8b85d';}
- let fetching=false; let allStocks=[]; function renderStocks(){const q=$('stockSearch').value.trim().toLocaleLowerCase('fa');const mode=$('stockSort').value;let list=allStocks.filter(s=>String(s.symbol||'').toLocaleLowerCase('fa').includes(q)||String(s.name||'').toLocaleLowerCase('fa').includes(q));if(mode==='change')list.sort((a,b)=>(parseFloat(String(b.change||0).replace('%',''))||0)-(parseFloat(String(a.change||0).replace('%',''))||0));else if(mode==='price')list.sort((a,b)=>(Number(b.price)||0)-(Number(a.price)||0));else list.sort((a,b)=>String(a.symbol||'').localeCompare(String(b.symbol||''),'fa'));$('stockCount').textContent=fa(list.length)+' نماد از '+fa(allStocks.length)+' نماد';$('stocks').innerHTML=list.length?list.map(s=>'<tr><td>'+safe(s.symbol||'—')+'</td><td>'+safe(s.name||'')+'</td><td>'+(s.price==null?'—':fa(s.price))+'</td><td class="'+(String(s.change||'').includes('-')?'down':'up')+'">'+(s.change==null?'—':safe(String(s.change)))+'</td><td><span class="tag">'+safe(s.status||'داده دریافتی')+'</span></td></tr>').join(''):'<tr><td colspan="5" class="muted">نمادی با این جست‌وجو پیدا نشد.</td></tr>'; } $('stockSearch').addEventListener('input',renderStocks);$('stockSort').addEventListener('change',renderStocks); async function refresh(){if(fetching)return;const endpoint="https://behnjex-api.alisanjooui9.workers.dev/api/market";$('lastFetch').textContent=new Intl.DateTimeFormat('fa-IR',{dateStyle:'short',timeStyle:'medium'}).format(new Date());fetching=true;try{const res=await fetch(endpoint,{cache:'no-store'});const data=await res.json().catch(()=>({}));if(!res.ok||data.success===false)throw new Error(data.error||("HTTP "+res.status));if(data.index&&data.index.all!==null)$('indexAll').textContent=fa(data.index.all);if(data.index&&data.index.equal!==null)$('indexEqual').textContent=fa(data.index.equal);if(data.tradeValue!==null&&data.tradeValue!==undefined)$('tradeValue').textContent=fa(data.tradeValue);if(data.realMoney!==null&&data.realMoney!==undefined)$('realMoney').textContent=fa(data.realMoney);if(Array.isArray(data.stocks)){allStocks=data.stocks;renderStocks();}if(data.markets){renderMarketBoards(data.markets);$('marketUpdated').textContent='دریافت از '+safe(data.source||'منبع داده')+' · '+new Intl.DateTimeFormat('fa-IR',{timeStyle:'short'}).format(new Date(data.timestamp||Date.now()));}if(data.dataStatus&&data.dataStatus.note){$('marketDataNote').textContent=data.dataStatus.note+' زمان بروزرسانی هر دارایی جداگانه نمایش داده می‌شود.';}$('sourceStatus').textContent=data.markets?'اتصال موفق · ارز، طلا و رمزارز از Tindex':(Array.isArray(data.stocks)?('دریافت '+fa(data.stocks.length)+' نماد از سرور Behnjex'):'اتصال برقرار شد؛ داده نمادها موجود نیست');}catch(e){$('sourceStatus').textContent=e.message==="MARKET_SOURCE_NOT_CONFIGURED"?"سرور آماده است؛ منبع داده بازار هنوز تنظیم نشده.":"خطا در دریافت داده: "+e.message;}finally{fetching=false;}}
+ let fetching=false; let allStocks=[]; function renderStocks(){const q=$('stockSearch').value.trim().toLocaleLowerCase('fa');const mode=$('stockSort').value;let list=allStocks.filter(s=>String(s.symbol||'').toLocaleLowerCase('fa').includes(q)||String(s.name||'').toLocaleLowerCase('fa').includes(q));if(mode==='change')list.sort((a,b)=>(parseFloat(String(b.change||0).replace('%',''))||0)-(parseFloat(String(a.change||0).replace('%',''))||0));else if(mode==='price')list.sort((a,b)=>(Number(b.price)||0)-(Number(a.price)||0));else list.sort((a,b)=>String(a.symbol||'').localeCompare(String(b.symbol||''),'fa'));$('stockCount').textContent=fa(list.length)+' نماد از '+fa(allStocks.length)+' نماد';$('stocks').innerHTML=list.length?list.map(s=>'<tr><td>'+safe(s.symbol||'—')+'</td><td>'+safe(s.name||'')+'</td><td>'+(s.price==null?'—':fa(s.price))+'</td><td class="'+(String(s.change||'').includes('-')?'down':'up')+'">'+(s.change==null?'—':safe(String(s.change)))+'</td><td><span class="tag">'+safe(s.status||'داده دریافتی')+'</span></td></tr>').join(''):'<tr><td colspan="5" class="muted">نمادی با این جست‌وجو پیدا نشد.</td></tr>'; } $('stockSearch').addEventListener('input',renderStocks);$('stockSort').addEventListener('change',renderStocks); async function refresh(){if(fetching)return;const endpoint="https://behnjex-api.alisanjooui9.workers.dev/api/market";$('lastFetch').textContent=new Intl.DateTimeFormat('fa-IR',{dateStyle:'short',timeStyle:'medium'}).format(new Date());fetching=true;try{const res=await fetch(endpoint,{cache:'no-store'});const data=await res.json().catch(()=>({}));if(!res.ok||data.success===false)throw new Error(data.error||("HTTP "+res.status));if(data.index&&data.index.all!==null)$('indexAll').textContent=fa(data.index.all);if(data.index&&data.index.equal!==null)$('indexEqual').textContent=fa(data.index.equal);if(data.tradeValue!==null&&data.tradeValue!==undefined)$('tradeValue').textContent=fa(data.tradeValue);if(data.realMoney!==null&&data.realMoney!==undefined)$('realMoney').textContent=fa(data.realMoney);if(Array.isArray(data.stocks)){allStocks=data.stocks;renderStocks();}if(data.markets){window.__lastMarkets=data.markets;window.__marketSource=data.source||'Tindex';renderMarketBoards(data.markets);$('marketUpdated').textContent='بروزرسانی: '+new Intl.DateTimeFormat('fa-IR',{timeStyle:'short'}).format(new Date(data.timestamp||Date.now()));}$('sourceStatus').textContent=data.markets?'اتصال موفق · ارز، طلا و رمزارز از Tindex':(Array.isArray(data.stocks)?('دریافت '+fa(data.stocks.length)+' نماد از سرور Behnjex'):'اتصال برقرار شد؛ داده نمادها موجود نیست');}catch(e){$('sourceStatus').textContent=e.message==="MARKET_SOURCE_NOT_CONFIGURED"?"سرور آماده است؛ منبع داده بازار هنوز تنظیم نشده.":"خطا در دریافت داده: "+e.message;}finally{fetching=false;}}
 
+
+ let activeBoard='currency',currentRows=[];
  function marketValue(row,keys){for(const k of keys){if(row&&row[k]!==undefined&&row[k]!==null&&row[k]!=='')return row[k];}return null;}
  function marketTime(row){const v=marketValue(row,['updated_at','updatedAt','last_updated','lastUpdated','timestamp','time']);if(!v)return '';const d=new Date(v);return Number.isNaN(d.getTime())?String(v):new Intl.DateTimeFormat('fa-IR',{dateStyle:'short',timeStyle:'short'}).format(d);}
- function renderMarketBoards(markets){
-  const host=$('marketBoards');const entries=[['currency','بازار ارز'],['gold','طلا و سکه'],['crypto','رمزارز']];
-  host.innerHTML=entries.map(([key,label])=>{
-   const board=markets&&markets[key];const rows=board&&Array.isArray(board.rows)?board.rows:[];
-   const title=(board&&board.title)||label;
-   const body=rows.length?rows.map(row=>{
-    const name=marketValue(row,['title','name','symbol','label','key','fa_name','persian_name'])??'—';
-    const price=marketValue(row,['price','value','last','last_price','amount','current_price']);
-    const change=marketValue(row,['change_percent','changePercent','percent_change','change','percent','percentage']);
-    const unit=marketValue(row,['unit','currency','price_unit']);
-    const updated=marketTime(row);
-    const changeText=change===null?'—':String(change);
-    const negative=String(changeText).includes('-');
-    return '<tr><td><span class="asset-name">'+safe(name)+'</span>'+(updated?'<span class="asset-time">آخرین بروزرسانی: '+safe(updated)+'</span>':'')+'</td><td>'+ (price===null?'—':safe(fa(price)))+(unit?' '+safe(unit):'')+'</td><td class="'+(negative?'down':'up')+'">'+safe(changeText)+'</td></tr>';
-   }).join(''):'<tr><td colspan="3" class="muted">در این دسته داده‌ای دریافت نشد.</td></tr>';
-   return '<div class="market-board"><h4>'+safe(title)+'</h4><div class="tablewrap"><table><thead><tr><th>دارایی</th><th>قیمت</th><th>تغییر</th></tr></thead><tbody>'+body+'</tbody></table></div></div>';
-  }).join('');
+ function rowName(row){return marketValue(row,['title','name','symbol','label','key','fa_name','persian_name'])??'—';}
+ function rowPrice(row){return marketValue(row,['price','value','last','last_price','amount','current_price']);}
+ function rowChange(row){return marketValue(row,['change_percent','changePercent','percent_change','change','percent','percentage']);}
+ function renderSymbols(){
+  const q=$('marketSearch').value.trim().toLocaleLowerCase('fa');
+  const list=currentRows.filter(r=>String(rowName(r)).toLocaleLowerCase('fa').includes(q));
+  $('symbolRows').innerHTML=list.length?list.map((row,i)=>{
+   const name=rowName(row),price=rowPrice(row),change=rowChange(row),updated=marketTime(row),negative=String(change??'').includes('-');
+   return '<tr data-row="'+i+'" class="'+(selectedRow===row?'selected':'')+'"><td><span class="asset-name">'+safe(name)+'</span>'+(updated?'<span class="asset-time">'+safe(updated)+'</span>':'')+'</td><td>'+(price===null?'—':safe(fa(price)))+'</td><td class="'+(negative?'down':'up')+'">'+(change===null?'—':safe(String(change)))+'</td></tr>';
+  }).join(''):'<tr><td colspan="3" class="muted">موردی پیدا نشد یا داده‌ای برای این دسته موجود نیست.</td></tr>';
+  $('symbolRows').querySelectorAll('tr[data-row]').forEach(tr=>tr.addEventListener('click',()=>selectRow(list[Number(tr.dataset.row)])));
  }
-
+ let selectedRow=null;
+ function selectRow(row){if(!row)return;selectedRow=row;renderSymbols();const name=rowName(row),price=rowPrice(row),change=rowChange(row);$('chartAssetName').textContent=name;$('chartAssetPrice').textContent=price===null?'—':fa(price);$('chartAssetMeta').textContent='تغییر ثبت‌شده: '+(change===null?'—':change)+' · '+(marketTime(row)||'زمان نامشخص');drawAssetChart(row);}
+ function drawAssetChart(row){
+  const raw=marketValue(row,['spark','sparkline','history','series','points','chart']);
+  const values=Array.isArray(raw)?raw.map(v=>typeof v==='object'?Number(marketValue(v,['value','price','close'])):Number(v)).filter(Number.isFinite):[];
+  const line=$('chartLine'),area=$('chartArea'),empty=$('chartEmpty');
+  if(values.length<2){line.setAttribute('d','');area.setAttribute('d','');empty.style.display='grid';$('chartPointCount').textContent='داده تاریخی کافی نیست';return;}
+  const min=Math.min(...values),max=Math.max(...values),range=max-min||1;
+  const pts=values.map((v,i)=>[18+i*(684/(values.length-1)),220-((v-min)/range)*190]);
+  const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  line.setAttribute('d',d);area.setAttribute('d',d+' L 702 245 L 18 245 Z');empty.style.display='none';$('chartPointCount').textContent=fa(values.length)+' نقطه داده دریافتی';
+ }
+ function renderMarketBoards(markets){
+  const entries=[['currency','ارز'],['gold','طلا و سکه'],['crypto','رمزارز']];
+  const board=markets&&markets[activeBoard];currentRows=board&&Array.isArray(board.rows)?board.rows:[];
+  $('symbolTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.board===activeBoard));
+  $('marketUpdated').textContent='منبع '+(window.__marketSource||'Tindex');
+  renderSymbols();
+  if(!selectedRow||!currentRows.includes(selectedRow))selectRow(currentRows[0]);
+  const all=entries.flatMap(([key])=>(markets&&markets[key]&&markets[key].rows)||[]);
+  const changes=all.map(rowChange).filter(v=>v!==null).map(v=>({raw:String(v),n:parseFloat(String(v).replace('%','').replace(',','.'))})).filter(x=>Number.isFinite(x.n));
+  $('pulseCount').textContent=fa(all.length);$('pulseBoards').textContent=fa(entries.filter(([k])=>markets&&markets[k]&&markets[k].rows&&markets[k].rows.length).length);
+  if(changes.length){const best=changes.reduce((a,b)=>a.n>b.n?a:b),worst=changes.reduce((a,b)=>a.n<b.n?a:b);$('pulseBest').textContent=best.raw;$('pulseBest').className=best.n<0?'down':'up';$('pulseWorst').textContent=worst.raw;$('pulseWorst').className=worst.n<0?'down':'up';}
+  else{$('pulseBest').textContent='—';$('pulseWorst').textContent='—';}
+ }
+ $('symbolTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-board]');if(!b)return;activeBoard=b.dataset.board;selectedRow=null;if(window.__lastMarkets)renderMarketBoards(window.__lastMarkets);});
+ $('marketSearch').addEventListener('input',renderSymbols);
+ $('marketNotes').value=localStorage.getItem('behnjex_private_notes')||'';
+ function updateNotes(){const v=$('marketNotes').value;localStorage.setItem('behnjex_private_notes',v);$('notesCount').textContent=fa(v.length)+' / ۵۰۰۰';$('notesStatus').textContent='ذخیره شد روی همین دستگاه';}
+ $('marketNotes').addEventListener('input',updateNotes);updateNotes();
  function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  $('saveSettings').addEventListener('click',()=>{localStorage.setItem('bv_risk',$('risk').value);localStorage.setItem('bv_horizon',$('horizon').value);refresh();});
  $('refreshBtn').addEventListener('click',refresh);$('settingsBtn').addEventListener('click',()=>$('risk').focus());
