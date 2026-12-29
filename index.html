@@ -320,6 +320,31 @@ th,td{border-bottom-color:#e4e9e5}
 <script>
 (function(){
  const $=id=>document.getElementById(id);
+ // Install card navigation before other dashboard initializers.
+ document.addEventListener('click',function(event){
+  const card=event.target.closest('.home-card[data-open]');
+  if(!card)return;
+  event.preventDefault();
+  const id=card.getAttribute('data-open');
+  if(id==='ai'){if(typeof openAI==='function')openAI();return;}
+  const target=document.querySelector('.workspace-grid .'+id);
+  const home=document.getElementById('homeScreen');
+  const workspace=document.querySelector('.workspace-grid');
+  if(!target||!home||!workspace)return;
+  home.style.display='none';
+  workspace.classList.add('section-mode');
+  workspace.querySelectorAll('.active-view').forEach(el=>el.classList.remove('active-view'));
+  target.classList.add('active-view');
+  target.style.display='block';
+  if(!target.querySelector('.section-back')){
+   const back=document.createElement('button');
+   back.className='section-back';back.type='button';back.textContent='→ بازگشت به صفحه اصلی';
+   back.addEventListener('click',function(){workspace.classList.remove('section-mode');target.classList.remove('active-view');target.style.display='';home.style.display='block';window.scrollTo({top:0,behavior:'smooth'});});
+   target.insertBefore(back,target.firstChild);
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+ },true);
+
  const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
  function tick(){const d=new Date();$('clock').textContent=new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(d);}
  function marketStatus(){const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tehran',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const p={};parts.forEach(x=>p[x.type]=x.value);const day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday);const mins=Number(p.hour)*60+Number(p.minute);const open=(day===6||day<=3)&&mins>=9*60&&mins<12*60+30;$('marketState').textContent=open?'ساعات معمول بازار تهران':'خارج از ساعات معمول معاملات';$('liveDot').style.background=open?'#29c995':'#e8b85d';}
@@ -417,7 +442,7 @@ th,td{border-bottom-color:#e4e9e5}
  const sectionNames={'symbols-panel':'دیده‌بان نمادها','chart-panel':'نمودارها','notes-panel':'یادداشت‌های شخصی','pulse-panel':'نبض بازار'};
  function showHome(){workspace.classList.remove('section-mode');workspace.querySelectorAll('.active-view').forEach(x=>x.classList.remove('active-view'));home.style.display='block';}
  function openSection(id){if(id==='ai'){openAI();return;}const target=workspace.querySelector('.'+id);if(!target)return;home.style.display='none';workspace.classList.add('section-mode');workspace.querySelectorAll('.active-view').forEach(x=>x.classList.remove('active-view'));target.classList.add('active-view');if(!target.querySelector('.section-back')){const back=document.createElement('button');back.className='section-back';back.type='button';back.textContent='→ بازگشت به صفحه اصلی';back.addEventListener('click',showHome);target.insertBefore(back,target.firstChild);}window.scrollTo({top:0,behavior:'smooth'});}
- document.querySelectorAll('.home-card[data-open]').forEach(card=>card.addEventListener('click',()=>openSection(card.dataset.open)));
+
  $('homeLastUpdate').textContent='پایش خودکار فعال';
  $('symbolTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-board]');if(!b)return;activeBoard=b.dataset.board;selectedRow=null;$('marketSearch').value='';if(window.__lastMarkets)renderMarketBoards(window.__lastMarkets);if(['stocks','forex','tdcrypto','etf','commodities'].includes(activeBoard))searchGlobalSymbols('');});
  
