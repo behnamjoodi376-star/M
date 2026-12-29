@@ -337,7 +337,7 @@ th,td{border-bottom-color:#e4e9e5}
    if(data.markets){
     window.__lastMarkets=data.markets;window.__marketSource=data.source||'Behnjex Data Engine';window.__marketStatus=data.sources||{};
     renderMarketBoards(data.markets);
-    $('marketUpdated').textContent='آخرین دریافت: '+stamp;\n    const sourceLabel=$('marketSourceLabel');if(sourceLabel)sourceLabel.textContent='Behnjex Data Engine';\n    if(activeBoard==='stocks'&&!((data.markets.stocks&&data.markets.stocks.rows)||[]).length)searchGlobalSymbols('');
+    $('marketUpdated').textContent='آخرین دریافت: '+stamp;\n    const sourceLabel=$('marketSourceLabel');if(sourceLabel)sourceLabel.textContent='Behnjex Data Engine';\n    const ss=data.sources||{};const statusText=v=>v==='connected'?'متصل':v==='not_configured'?'تنظیم نشده':v==='unavailable'?'در دسترس نیست':String(v||'نامشخص').replace('TWELVE_DATA_','خطای سرویس ');\n    $('marketUpdated').textContent+=' · سهام جهانی: '+statusText(ss.globalEquities)+' · ارز/طلا/رمزارز: '+statusText(ss.currenciesMetalsCrypto);\n    if(activeBoard==='stocks'&&!((data.markets.stocks&&data.markets.stocks.rows)||[]).length)searchGlobalSymbols('');
    }else throw new Error('ساختار داده بازار در پاسخ سرور وجود ندارد');
   }catch(e){$('marketUpdated').textContent='خطا در دریافت داده';$('symbolRows').innerHTML='<tr><td colspan="3" class="muted">'+safe(e.message)+'</td></tr>';}
   finally{fetching=false;}
@@ -430,7 +430,7 @@ th,td{border-bottom-color:#e4e9e5}
    const response=await fetch('https://behnjex-api.alisanjooui9.workers.dev/api/catalog?type='+encodeURIComponent(catalogType)+'&query='+encodeURIComponent(query),{cache:'no-store'});
    const data=await response.json();
    if(requestId!==catalogRequest)return;
-   if(!response.ok||!data.success)throw new Error(data.error||'جست‌وجوی نمادها ناموفق بود');
+   if(!response.ok||!data.success)throw new Error((data.error||'جست‌وجوی نمادها ناموفق بود')+(data.code?' ('+data.code+')':''));
    currentRows=data.rows||[];selectedRow=null;renderSymbols();
    $('marketUpdated').textContent='Behnjex Data Engine · '+fa(currentRows.length)+' نتیجه';
   }catch(error){if(requestId===catalogRequest)$('symbolRows').innerHTML='<tr><td colspan="3" class="muted">'+safe(error.message)+'</td></tr>';}
