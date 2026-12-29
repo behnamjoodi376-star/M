@@ -76,7 +76,7 @@ tbody tr{transition:background .2s}tbody tr:hover{background:#d8b36a0c}
 .live-chip i,.chart-live i{width:6px;height:6px;border-radius:50%;background:#48d6a5;box-shadow:0 0 10px #48d6a5;animation:goldPulse 2s infinite}
 .symbol-tabs{display:flex;gap:7px;margin:12px 0}.symbol-tab{border:1px solid #3a493f;background:#101a1d;color:#aebbb2;border-radius:9px;padding:8px 15px;cursor:pointer;transition:.25s}.symbol-tab.active,.symbol-tab:hover{background:linear-gradient(135deg,#d9bd7d,#9d7840);border-color:#e7d29d;color:#111a19;box-shadow:0 5px 18px #d8b36a22}
 .symbol-search{display:flex;align-items:center;gap:8px;background:#0b1418;border:1px solid #33443e;border-radius:11px;padding:0 11px;margin-bottom:10px;color:#c5a66a}.symbol-search input{width:100%;border:0;outline:0;background:transparent;color:#f5f1e7;padding:11px 0;font:inherit;font-size:12px}
-.symbol-table-wrap{max-height:270px;overflow:auto}.symbol-table th{position:sticky;top:0;background:#111b20;z-index:1}.symbol-table th,.symbol-table td{padding:10px 7px;font-size:11px}.symbol-table tbody tr{cursor:pointer}.symbol-table tbody tr.selected{background:#d8b36a13;box-shadow:inset -2px 0 #d8b36a}.symbol-table .asset-time{font-size:9px}.panel-foot,.chart-bottom,.notes-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#829187;font-size:9px;margin-top:12px}
+.chart-picker{display:flex;align-items:center;gap:10px;margin:12px 0}.chart-picker label{font-size:11px;color:var(--muted);white-space:nowrap}.chart-picker select{min-width:0;flex:1}.favorite-btn{border:0;background:transparent;color:#b9a16d;font-size:19px;cursor:pointer;padding:3px 8px;line-height:1}.favorite-btn.active{color:#d8b36a}.asset-name{display:inline-block}.symbol-table td:first-child{min-width:130px}.symbol-table-wrap{max-height:270px;overflow:auto}.symbol-table th{position:sticky;top:0;background:#111b20;z-index:1}.symbol-table th,.symbol-table td{padding:10px 7px;font-size:11px}.symbol-table tbody tr{cursor:pointer}.symbol-table tbody tr.selected{background:#d8b36a13;box-shadow:inset -2px 0 #d8b36a}.symbol-table .asset-time{font-size:9px}.panel-foot,.chart-bottom,.notes-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#829187;font-size:9px;margin-top:12px}
 .mini-action{border:1px solid #59634d;background:#17221e;color:#e3d1a5;border-radius:8px;padding:6px 10px;cursor:pointer}
 .chart-asset{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border:1px solid #34463e;border-radius:13px;background:linear-gradient(100deg,#111c20,#1a2420);margin:14px 0 10px}.chart-asset strong{display:block;color:#f3e5c4;font-size:16px}.chart-asset small{display:block;color:#8e9b91;font-size:10px;margin-top:3px}.chart-asset>b{font-size:17px;color:#e9d39e}
 .chart-stage{height:250px;position:relative;overflow:hidden;border:1px solid #2d4039;border-radius:13px;background:linear-gradient(180deg,#0b1518,#101a1d)}.chart-gridlines{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 61px,#ffffff0b 62px),repeating-linear-gradient(to right,transparent 0,transparent 119px,#ffffff08 120px)}.chart-stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.chart-empty{position:absolute;inset:0;display:grid;place-items:center;color:#718078;font-size:11px;pointer-events:none}.chart-bottom{margin-top:10px}
@@ -286,6 +286,7 @@ th,td{border-bottom-color:#e4e9e5}
  <section class="card chart-panel">
   <div class="sectionhead"><div><span class="panel-kicker">LIVE CHART</span><h3>نمودار تغییرات</h3></div><span class="chart-live"><i></i> نمای داده دریافتی</span></div>
   <div class="chart-asset"><div><strong id="chartAssetName">—</strong><small id="chartAssetMeta">یک دارایی از دیده‌بان انتخاب کن</small></div><b id="chartAssetPrice">—</b></div>
+  <div class="chart-picker"><label for="chartSymbolPicker">انتخاب ارز یا نماد</label><select id="chartSymbolPicker" class="field"><option value="">انتخاب از نمادهای دیده‌بان یا علاقه‌مندی‌ها</option></select></div>
   <div class="chart-stage"><div class="chart-gridlines"></div><svg id="assetChart" viewBox="0 0 720 250" preserveAspectRatio="none" role="img" aria-label="نمودار تغییرات دارایی"><g id="candleLayer"></g><path id="chartArea" d="" fill="url(#chartFill)" style="display:none"></path><path id="chartLine" d="" fill="none" stroke="#d8b36a" stroke-width="3" style="display:none"></path><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d8b36a" stop-opacity=".28"/><stop offset="1" stop-color="#d8b36a" stop-opacity="0"/></linearGradient></defs></svg><div class="chart-empty" id="chartEmpty">برای این دارایی دادهٔ نموداری موجود نیست.</div></div>
   <div class="chart-bottom"><span>منبع: Behnjex Data Engine</span><span id="chartPointCount">نمودار بر اساس نقاط دریافتی</span></div>
  </section>
@@ -366,7 +367,7 @@ th,td{border-bottom-color:#e4e9e5}
     const sourceLabel=$('marketSourceLabel');if(sourceLabel)sourceLabel.textContent='Behnjex Data Engine';
     const ss=data.sources||{};const statusText=v=>v==='connected'?'متصل':v==='not_configured'?'تنظیم نشده':v==='unavailable'?'در دسترس نیست':String(v||'نامشخص').replace('TWELVE_DATA_','خطای سرویس ');
     $('marketUpdated').textContent+=' · سهام جهانی: '+statusText(ss.globalEquities)+' · ارز/طلا/رمزارز: '+statusText(ss.currenciesMetalsCrypto);
-    if(activeBoard==='stocks'&&!((data.markets.stocks&&data.markets.stocks.rows)||[]).length)searchGlobalSymbols('');
+    if(boardSeeds[activeBoard]&&!currentRows.length)searchGlobalSymbols(boardSeeds[activeBoard]);
    }else throw new Error('ساختار داده بازار در پاسخ سرور وجود ندارد');
   }catch(e){$('marketUpdated').textContent='خطا در دریافت داده';$('symbolRows').innerHTML='<tr><td colspan="3" class="muted">'+safe(e.message)+'</td></tr>';}
   finally{fetching=false;}
@@ -378,14 +379,29 @@ th,td{border-bottom-color:#e4e9e5}
  function rowName(row){return marketValue(row,['title','name','symbol','label','key','fa_name','persian_name'])??'—';}
  function rowPrice(row){return marketValue(row,['price','value','last','last_price','amount','current_price','close']);}
  function rowChange(row){return marketValue(row,['change_percent','changePercent','percent_change','change','percent','percentage']);}
+ const favoriteKey='behnjex_favorites_v1';
+ let favorites=[];try{favorites=JSON.parse(localStorage.getItem(favoriteKey)||'[]');if(!Array.isArray(favorites))favorites=[];}catch(_){favorites=[];}
+ function isFavorite(row){return favorites.some(x=>x&&x.symbol&&row&&x.symbol===row.symbol);}
+ function saveFavorites(){localStorage.setItem(favoriteKey,JSON.stringify(favorites));renderSymbols();renderChartPicker();}
+ function toggleFavorite(row){if(!row)return;if(isFavorite(row))favorites=favorites.filter(x=>x.symbol!==row.symbol);else favorites.push({symbol:row.symbol,name:rowName(row),exchange:row.exchange||'',type:row.type||''});saveFavorites();}
+ function renderChartPicker(){
+  const select=$('chartSymbolPicker');if(!select)return;
+  const map=new Map();
+  [...favorites,...currentRows].forEach(row=>{if(row&&row.symbol)map.set(row.symbol,row);});
+  const options=[...map.values()];
+  select.innerHTML='<option value="">انتخاب از نمادهای دیده‌بان یا علاقه‌مندی‌ها</option>'+options.map(row=>'<option value="'+safe(row.symbol)+'">'+safe(row.symbol+' · '+rowName(row)+(isFavorite(row)?' ★':''))+'</option>').join('');
+  if(selectedRow&&selectedRow.symbol)select.value=selectedRow.symbol;
+ }
  function renderSymbols(){
   const q=$('marketSearch').value.trim().toLocaleLowerCase('fa');
   const list=currentRows.filter(r=>[rowName(r),r.symbol,r.exchange,r.country,r.type].some(v=>String(v||'').toLocaleLowerCase('fa').includes(q)));
   $('symbolRows').innerHTML=list.length?list.map((row,i)=>{
    const name=rowName(row),price=rowPrice(row),change=rowChange(row),updated=marketTime(row),negative=String(change??'').includes('-');
-   return '<tr data-row="'+i+'" class="'+(selectedRow===row?'selected':'')+'"><td><span class="asset-name">'+safe(name)+'</span>'+(updated?'<span class="asset-time">'+safe(updated)+'</span>':'')+'</td><td>'+(price===null?'—':safe(fa(price)))+'</td><td class="'+(negative?'down':'up')+'">'+(change===null?'—':safe(String(change)))+'</td></tr>';
-  }).join(''):'<tr><td colspan="3" class="muted">موردی پیدا نشد یا داده‌ای برای این دسته موجود نیست.</td></tr>';
-  $('symbolRows').querySelectorAll('tr[data-row]').forEach(tr=>tr.addEventListener('click',()=>selectRow(list[Number(tr.dataset.row)])));
+   return '<tr data-row="'+i+'" class="'+(selectedRow&&selectedRow.symbol===row.symbol?'selected':'')+'"><td><button class="favorite-btn '+(isFavorite(row)?'active':'')+'" data-favorite="'+i+'" title="افزودن به علاقه‌مندی‌ها">'+(isFavorite(row)?'★':'☆')+'</button><span class="asset-name">'+safe(name)+'</span>'+(updated?'<span class="asset-time">'+safe(updated)+'</span>':'')+'</td><td>'+(price===null?'—':safe(fa(price)))+'</td><td class="'+(negative?'down':'up')+'">'+(change===null?'—':safe(String(change)))+'</td></tr>';
+  }).join(''):'<tr><td colspan="3" class="muted">برای این دسته هنوز داده‌ای از منبع دریافت نشده است.</td></tr>';
+  $('symbolRows').querySelectorAll('tr[data-row]').forEach(tr=>tr.addEventListener('click',e=>{if(e.target.closest('[data-favorite]'))return;selectRow(list[Number(tr.dataset.row)]);}));
+  $('symbolRows').querySelectorAll('[data-favorite]').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();toggleFavorite(list[Number(btn.dataset.favorite)]);}));
+  renderChartPicker();
  }
  let selectedRow=null;
  async function selectRow(row){
@@ -458,17 +474,14 @@ th,td{border-bottom-color:#e4e9e5}
  function openSection(id){if(id==='ai'){openAI();return;}const target=workspace.querySelector('.'+id);if(!target)return;home.style.display='none';workspace.classList.add('section-mode');workspace.querySelectorAll('.active-view').forEach(x=>x.classList.remove('active-view'));target.classList.add('active-view');if(!target.querySelector('.section-back')){const back=document.createElement('button');back.className='section-back';back.type='button';back.textContent='→ بازگشت به صفحه اصلی';back.addEventListener('click',showHome);target.insertBefore(back,target.firstChild);}window.scrollTo({top:0,behavior:'smooth'});}
 
  $('homeLastUpdate').textContent='پایش خودکار فعال';
- $('symbolTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-board]');if(!b)return;activeBoard=b.dataset.board;selectedRow=null;$('marketSearch').value='';if(window.__lastMarkets)renderMarketBoards(window.__lastMarkets);if(['stocks','forex','tdcrypto','etf','commodities'].includes(activeBoard))searchGlobalSymbols('');});
+ const boardSeeds={stocks:'A',forex:'USD',tdcrypto:'BTC',etf:'SPY',commodities:'Gold'};
+ $('symbolTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-board]');if(!b)return;activeBoard=b.dataset.board;selectedRow=null;$('marketSearch').value='';if(window.__lastMarkets)renderMarketBoards(window.__lastMarkets);if(boardSeeds[activeBoard])searchGlobalSymbols(boardSeeds[activeBoard]);else renderSymbols();});
  
  let catalogTimer=null,catalogRequest=0;
  async function searchGlobalSymbols(query){
   const q=String(query||'').trim();
   const requestId=++catalogRequest;
-  if(q.length<2){
-   currentRows=[];selectedRow=null;
-   $('symbolRows').innerHTML='<tr><td colspan="3" class="muted">برای جست‌وجوی نمادهای این بازار، حداقل ۲ حرف از نام شرکت یا نماد را وارد کنید.</td></tr>';
-   return;
-  }
+  if(!q){$('symbolRows').innerHTML='<tr><td colspan="3" class="muted">در حال بارگذاری نمادهای این دسته…</td></tr>';return;}
   const catalogType=activeBoard==='tdcrypto'?'crypto':activeBoard;
   $('symbolRows').innerHTML='<tr><td colspan="3" class="muted">در حال جست‌وجوی نمادها…</td></tr>';
   try{
@@ -484,10 +497,10 @@ th,td{border-bottom-color:#e4e9e5}
   if(!['stocks','forex','tdcrypto','etf','commodities'].includes(activeBoard)){renderSymbols();return;}
   const query=$('marketSearch').value.trim();
   clearTimeout(catalogTimer);
-  if(query.length<2){currentRows=activeBoard==='stocks'?((window.__lastMarkets?.stocks?.rows)||[]):[];renderSymbols();if(query.length===1||activeBoard!=='stocks')$('symbolRows').innerHTML='<tr><td colspan="3" class="muted">برای جست‌وجوی کامل، حداقل ۲ حرف وارد کنید.</td></tr>';return;}
-  catalogTimer=setTimeout(()=>searchGlobalSymbols(query),450);
+  catalogTimer=setTimeout(()=>searchGlobalSymbols(query||boardSeeds[activeBoard]||'A'),350);
  });
 
+ $('chartSymbolPicker').addEventListener('change',()=>{const symbol=$('chartSymbolPicker').value;if(!symbol)return;const row=[...currentRows,...favorites].find(x=>x&&x.symbol===symbol);if(row)selectRow(row);});
  $('marketNotes').value=localStorage.getItem('behnjex_private_notes')||'';
  function updateNotes(){const v=$('marketNotes').value;localStorage.setItem('behnjex_private_notes',v);$('notesCount').textContent=fa(v.length)+' / ۵۰۰۰';$('notesStatus').textContent='ذخیره شد روی همین دستگاه';}
  $('marketNotes').addEventListener('input',updateNotes);updateNotes();
