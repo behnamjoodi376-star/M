@@ -261,7 +261,7 @@ th,td{border-bottom-color:#e4e9e5}
   <div class="symbol-tabs" id="symbolTabs">
    <button class="symbol-tab active" data-board="stocks">سهام و شرکت‌ها</button><button class="symbol-tab" data-board="forex">فارکس جهانی</button><button class="symbol-tab" data-board="currency">ارزهای منتخب</button><button class="symbol-tab" data-board="gold">طلا و فلزات</button><button class="symbol-tab" data-board="tdcrypto">رمزارز جهانی</button><button class="symbol-tab" data-board="crypto">رمزارزهای منتخب</button><button class="symbol-tab" data-board="etf">صندوق‌های ETF</button><button class="symbol-tab" data-board="commodities">کالاها</button>
   </div>
-  <div class="symbol-search"><span>⌕</span><input id="marketSearch" placeholder="جست‌وجوی نماد..." autocomplete="off"></div>
+  <div class="symbol-search"><span>⌕</span><input id="marketSearch" placeholder="جست‌وجوی نماد، شرکت، بورس یا کشور..." autocomplete="off"></div>
   <div class="tablewrap symbol-table-wrap"><table class="symbol-table"><thead><tr><th>دارایی</th><th>قیمت</th><th>تغییر</th></tr></thead><tbody id="symbolRows"><tr><td colspan="3" class="muted">در حال دریافت داده…</td></tr></tbody></table></div>
   <div class="panel-foot"><span id="marketUpdated">در انتظار دریافت</span><button class="mini-action" id="refreshBtn">↻ بروزرسانی</button></div>
  </section>
@@ -333,7 +333,7 @@ th,td{border-bottom-color:#e4e9e5}
  function rowChange(row){return marketValue(row,['change_percent','changePercent','percent_change','change','percent','percentage']);}
  function renderSymbols(){
   const q=$('marketSearch').value.trim().toLocaleLowerCase('fa');
-  const list=currentRows.filter(r=>String(rowName(r)).toLocaleLowerCase('fa').includes(q));
+  const list=currentRows.filter(r=>[rowName(r),r.symbol,r.exchange,r.country,r.type].some(v=>String(v||'').toLocaleLowerCase('fa').includes(q)));
   $('symbolRows').innerHTML=list.length?list.map((row,i)=>{
    const name=rowName(row),price=rowPrice(row),change=rowChange(row),updated=marketTime(row),negative=String(change??'').includes('-');
    return '<tr data-row="'+i+'" class="'+(selectedRow===row?'selected':'')+'"><td><span class="asset-name">'+safe(name)+'</span>'+(updated?'<span class="asset-time">'+safe(updated)+'</span>':'')+'</td><td>'+(price===null?'—':safe(fa(price)))+'</td><td class="'+(negative?'down':'up')+'">'+(change===null?'—':safe(String(change)))+'</td></tr>';
@@ -357,6 +357,12 @@ th,td{border-bottom-color:#e4e9e5}
     if(!selectedRow||selectedRow.symbol!==row.symbol)return;
     const q=data.quote||{};
     selectedRow={...row,...q,price:q.close||q.price||q.previous_close||null,change_percent:q.percent_change??null,updated_at:q.datetime||q.timestamp||null};
+    try{
+     const historyResponse=await fetch('https://behnjex-api.alisanjooui9.workers.dev/api/series?symbol='+encodeURIComponent(row.symbol)+'&interval=1day',{cache:'no-store'});
+     const history=await historyResponse.json();
+     if(historyResponse.ok&&history.success&&Array.isArray(history.values))selectedRow.spark=history.values;
+    }catch(_){}
+    currentRows=currentRows.map(item=>item.symbol===row.symbol?selectedRow:item);
     $('chartAssetPrice').textContent=rowPrice(selectedRow)===null?'—':fa(rowPrice(selectedRow));
     $('chartAssetMeta').textContent='تغییر روزانه: '+(rowChange(selectedRow)??'—')+' · '+(row.exchange||'');
     renderSymbols();drawAssetChart(selectedRow);
