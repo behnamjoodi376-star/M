@@ -232,6 +232,24 @@ th,td{border-bottom-color:#e4e9e5}
 @media(max-width:560px){.wrap{padding:12px}.home-hero{min-height:220px;padding:25px 20px;border-radius:17px}.home-hero h2{font-size:30px}.hero-mark{width:95px;height:95px;transform:scale(.68);margin-left:-15px}.home-section-head{margin-top:25px;align-items:center}.home-section-head>span{max-width:125px;line-height:1.8;text-align:left}.home-cards{gap:9px}.home-card{min-height:190px;padding:13px;border-radius:14px}.home-card>strong{font-size:14px}.home-card>p{font-size:9px}.home-card-top small{font-size:7px}.home-card-icon{width:32px;height:32px}.home-footer{font-size:7px;flex-direction:column}.workspace-grid.section-mode{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.hero-ring,.home-hero:after{animation:none}}
 
+
+/* Touch-friendly, swipeable market categories */
+.symbol-tabs{
+ display:flex;flex-wrap:nowrap;gap:8px;margin:14px 0 12px;
+ overflow-x:auto;overflow-y:hidden;white-space:nowrap;
+ padding:3px 2px 10px;max-width:100%;
+ direction:rtl;touch-action:pan-x;overscroll-behavior-x:contain;
+ -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+ scroll-snap-type:x proximity;
+}
+.symbol-tabs::-webkit-scrollbar{height:4px}
+.symbol-tabs::-webkit-scrollbar-thumb{background:#b99a5c88;border-radius:20px}
+.symbol-tab{flex:0 0 auto;min-width:max-content;scroll-snap-align:start;user-select:none;-webkit-user-select:none}
+@media(max-width:560px){
+ .symbol-tabs{gap:7px;margin-inline:-2px;padding-inline:2px 10px}
+ .symbol-tab{padding:10px 14px;font-size:11px}
+}
+
 </style>
 </head>
 <body>
@@ -242,7 +260,7 @@ th,td{border-bottom-color:#e4e9e5}
 </header>
 <section class="home-screen" id="homeScreen">
  <div class="home-hero">
-  <div class="home-hero-copy"><span class="home-eyebrow"><i></i> BEHNJEX PRIVATE TERMINAL</span><h2>همه‌چیز بازار،<br><em>یک‌جا و هوشمند.</em></h2><p>مرکز شخصی پایش بازار، بررسی نمودارها و ثبت یادداشت‌ها.</p><div class="home-hero-meta"><span>● اتصال داده Tindex</span><span id="homeLastUpdate">در انتظار بروزرسانی</span></div></div>
+  <div class="home-hero-copy"><span class="home-eyebrow"><i></i> BEHNJEX PRIVATE TERMINAL</span><h2>همه‌چیز بازار،<br><em>یک‌جا و هوشمند.</em></h2><p>مرکز شخصی پایش بازار، بررسی نمودارها و ثبت یادداشت‌ها.</p><div class="home-hero-meta"><span>● اتصال چندمنبعی بازار</span><span id="homeLastUpdate">در انتظار بروزرسانی</span></div></div>
   <div class="hero-mark"><div class="hero-mark-inner"><span>B</span><small>BEHNJEX</small></div><i class="hero-ring ring-one"></i><i class="hero-ring ring-two"></i></div>
  </div>
  <div class="home-section-head"><div><span class="home-eyebrow">YOUR WORKSPACE</span><h3>فضای کاری شما</h3></div><span>برای ورود، یک بخش را انتخاب کنید <b>↙</b></span></div>
@@ -257,7 +275,7 @@ th,td{border-bottom-color:#e4e9e5}
 </section>
 <section class="workspace-grid">
  <section class="card symbols-panel">
-  <div class="sectionhead"><div><span class="panel-kicker">MARKET WATCH</span><h3>دیده‌بان نمادها</h3></div><span class="live-chip"><i></i> داده Tindex</span></div>
+  <div class="sectionhead"><div><span class="panel-kicker">MARKET WATCH</span><h3>دیده‌بان نمادها</h3></div><span class="live-chip"><i></i><span id="marketSourceLabel">Behnjex Data Engine</span></span></div>
   <div class="symbol-tabs" id="symbolTabs">
    <button class="symbol-tab active" data-board="stocks">سهام و شرکت‌ها</button><button class="symbol-tab" data-board="forex">فارکس جهانی</button><button class="symbol-tab" data-board="currency">ارزهای منتخب</button><button class="symbol-tab" data-board="gold">طلا و فلزات</button><button class="symbol-tab" data-board="tdcrypto">رمزارز جهانی</button><button class="symbol-tab" data-board="crypto">رمزارزهای منتخب</button><button class="symbol-tab" data-board="etf">صندوق‌های ETF</button><button class="symbol-tab" data-board="commodities">کالاها</button>
   </div>
@@ -317,9 +335,9 @@ th,td{border-bottom-color:#e4e9e5}
    const data=await res.json().catch(()=>({}));
    if(!res.ok||data.success===false)throw new Error(data.error||('HTTP '+res.status));
    if(data.markets){
-    window.__lastMarkets=data.markets;window.__marketSource=data.source||'Tindex';
+    window.__lastMarkets=data.markets;window.__marketSource=data.source||'Behnjex Data Engine';window.__marketStatus=data.sources||{};
     renderMarketBoards(data.markets);
-    $('marketUpdated').textContent='آخرین دریافت: '+stamp;
+    $('marketUpdated').textContent='آخرین دریافت: '+stamp;\n    const sourceLabel=$('marketSourceLabel');if(sourceLabel)sourceLabel.textContent='Behnjex Data Engine';\n    if(activeBoard==='stocks'&&!((data.markets.stocks&&data.markets.stocks.rows)||[]).length)searchGlobalSymbols('');
    }else throw new Error('ساختار داده بازار در پاسخ سرور وجود ندارد');
   }catch(e){$('marketUpdated').textContent='خطا در دریافت داده';$('symbolRows').innerHTML='<tr><td colspan="3" class="muted">'+safe(e.message)+'</td></tr>';}
   finally{fetching=false;}
