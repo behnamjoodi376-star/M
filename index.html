@@ -402,7 +402,7 @@ th,td{border-bottom-color:#e4e9e5}
   const requestId=++catalogRequest;\n  const catalogType=activeBoard==='tdcrypto'?'crypto':activeBoard;
   $('symbolRows').innerHTML='<tr><td colspan="3" class="muted">در حال جست‌وجوی نمادهای جهانی…</td></tr>';
   try{
-   const response=await fetch('https://behnjex-api.alisanjooui9.workers.dev/api/catalog?type=stocks&query='+encodeURIComponent(query),{cache:'no-store'});
+   const response=await fetch('https://behnjex-api.alisanjooui9.workers.dev/api/catalog?type='+encodeURIComponent(catalogType)+'&query='+encodeURIComponent(query),{cache:'no-store'});
    const data=await response.json();
    if(requestId!==catalogRequest)return;
    if(!response.ok||!data.success)throw new Error(data.error||'جست‌وجوی نمادها ناموفق بود');
@@ -414,7 +414,7 @@ th,td{border-bottom-color:#e4e9e5}
   if(!['stocks','forex','tdcrypto','etf','commodities'].includes(activeBoard)){renderSymbols();return;}
   const query=$('marketSearch').value.trim();
   clearTimeout(catalogTimer);
-  if(query.length<2){currentRows=(window.__lastMarkets?.stocks?.rows)||[];renderSymbols();return;}
+  if(query.length<2){currentRows=activeBoard==='stocks'?((window.__lastMarkets?.stocks?.rows)||[]):[];renderSymbols();return;}
   catalogTimer=setTimeout(()=>searchGlobalSymbols(query),450);
  });
 
