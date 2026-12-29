@@ -259,7 +259,7 @@ th,td{border-bottom-color:#e4e9e5}
  <section class="card symbols-panel">
   <div class="sectionhead"><div><span class="panel-kicker">MARKET WATCH</span><h3>دیده‌بان نمادها</h3></div><span class="live-chip"><i></i> داده Tindex</span></div>
   <div class="symbol-tabs" id="symbolTabs">
-   <button class="symbol-tab active" data-board="stocks">سهام جهانی</button><button class="symbol-tab" data-board="currency">ارز</button><button class="symbol-tab" data-board="gold">طلا و فلزات</button><button class="symbol-tab" data-board="crypto">رمزارز</button>
+   <button class="symbol-tab active" data-board="stocks">سهام و شرکت‌ها</button><button class="symbol-tab" data-board="forex">فارکس جهانی</button><button class="symbol-tab" data-board="currency">ارزهای منتخب</button><button class="symbol-tab" data-board="gold">طلا و فلزات</button><button class="symbol-tab" data-board="tdcrypto">رمزارز جهانی</button><button class="symbol-tab" data-board="crypto">رمزارزهای منتخب</button><button class="symbol-tab" data-board="etf">صندوق‌های ETF</button><button class="symbol-tab" data-board="commodities">کالاها</button>
   </div>
   <div class="symbol-search"><span>⌕</span><input id="marketSearch" placeholder="جست‌وجوی نماد..." autocomplete="off"></div>
   <div class="tablewrap symbol-table-wrap"><table class="symbol-table"><thead><tr><th>دارایی</th><th>قیمت</th><th>تغییر</th></tr></thead><tbody id="symbolRows"><tr><td colspan="3" class="muted">در حال دریافت داده…</td></tr></tbody></table></div>
@@ -349,7 +349,7 @@ th,td{border-bottom-color:#e4e9e5}
   $('chartAssetPrice').textContent=rowPrice(row)===null?'—':fa(rowPrice(row));
   $('chartAssetMeta').textContent=(row.exchange||row.country||'نماد جهانی')+' · در حال دریافت قیمت…';
   drawAssetChart(row);
-  if(activeBoard==='stocks'&&row.symbol){
+  if(['stocks','forex','tdcrypto','etf','commodities'].includes(activeBoard)&&row.symbol){
    try{
     const response=await fetch('https://behnjex-api.alisanjooui9.workers.dev/api/quote?symbol='+encodeURIComponent(row.symbol),{cache:'no-store'});
     const data=await response.json();
@@ -376,7 +376,7 @@ th,td{border-bottom-color:#e4e9e5}
   line.setAttribute('d',d);area.setAttribute('d',d+' L 702 245 L 18 245 Z');empty.style.display='none';$('chartPointCount').textContent=fa(values.length)+' نقطه داده دریافتی';
  }
  function renderMarketBoards(markets){
-  const entries=[['stocks','سهام جهانی'],['currency','ارز'],['gold','طلا و فلزات'],['crypto','رمزارز']];
+  const entries=[['stocks','سهام و شرکت‌ها'],['forex','فارکس جهانی'],['currency','ارزهای منتخب'],['gold','طلا و فلزات'],['tdcrypto','رمزارز جهانی'],['crypto','رمزارزهای منتخب'],['etf','صندوق‌های ETF'],['commodities','کالاها']];
   const board=markets&&markets[activeBoard];currentRows=board&&Array.isArray(board.rows)?board.rows:[];
   $('symbolTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.board===activeBoard));
   $('marketUpdated').textContent='منبع '+(window.__marketSource||'Behnjex Data Engine');
@@ -395,11 +395,11 @@ th,td{border-bottom-color:#e4e9e5}
  function openSection(id){if(id==='ai'){openAI();return;}const target=workspace.querySelector('.'+id);if(!target)return;home.style.display='none';workspace.classList.add('section-mode');workspace.querySelectorAll('.active-view').forEach(x=>x.classList.remove('active-view'));target.classList.add('active-view');if(!target.querySelector('.section-back')){const back=document.createElement('button');back.className='section-back';back.type='button';back.textContent='→ بازگشت به صفحه اصلی';back.addEventListener('click',showHome);target.insertBefore(back,target.firstChild);}window.scrollTo({top:0,behavior:'smooth'});}
  document.querySelectorAll('.home-card[data-open]').forEach(card=>card.addEventListener('click',()=>openSection(card.dataset.open)));
  $('homeLastUpdate').textContent='پایش خودکار فعال';
- $('symbolTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-board]');if(!b)return;activeBoard=b.dataset.board;selectedRow=null;$('marketSearch').value='';if(window.__lastMarkets)renderMarketBoards(window.__lastMarkets);if(activeBoard==='stocks'&&(!currentRows||!currentRows.length))searchGlobalSymbols('');});
+ $('symbolTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-board]');if(!b)return;activeBoard=b.dataset.board;selectedRow=null;$('marketSearch').value='';if(window.__lastMarkets)renderMarketBoards(window.__lastMarkets);if(['stocks','forex','tdcrypto','etf','commodities'].includes(activeBoard))searchGlobalSymbols('');});
  
  let catalogTimer=null,catalogRequest=0;
  async function searchGlobalSymbols(query){
-  const requestId=++catalogRequest;
+  const requestId=++catalogRequest;\n  const catalogType=activeBoard==='tdcrypto'?'crypto':activeBoard;
   $('symbolRows').innerHTML='<tr><td colspan="3" class="muted">در حال جست‌وجوی نمادهای جهانی…</td></tr>';
   try{
    const response=await fetch('https://behnjex-api.alisanjooui9.workers.dev/api/catalog?type=stocks&query='+encodeURIComponent(query),{cache:'no-store'});
@@ -411,7 +411,7 @@ th,td{border-bottom-color:#e4e9e5}
   }catch(error){if(requestId===catalogRequest)$('symbolRows').innerHTML='<tr><td colspan="3" class="muted">'+safe(error.message)+'</td></tr>';}
  }
  $('marketSearch').addEventListener('input',()=>{
-  if(activeBoard!=='stocks'){renderSymbols();return;}
+  if(!['stocks','forex','tdcrypto','etf','commodities'].includes(activeBoard)){renderSymbols();return;}
   const query=$('marketSearch').value.trim();
   clearTimeout(catalogTimer);
   if(query.length<2){currentRows=(window.__lastMarkets?.stocks?.rows)||[];renderSymbols();return;}
