@@ -383,7 +383,7 @@ th,td{border-bottom-color:#e4e9e5}
  let favorites=[];try{favorites=JSON.parse(localStorage.getItem(favoriteKey)||'[]');if(!Array.isArray(favorites))favorites=[];}catch(_){favorites=[];}
  function isFavorite(row){return favorites.some(x=>x&&x.symbol&&row&&x.symbol===row.symbol);}
  function saveFavorites(){localStorage.setItem(favoriteKey,JSON.stringify(favorites));renderSymbols();renderChartPicker();}
- function toggleFavorite(row){if(!row)return;if(isFavorite(row))favorites=favorites.filter(x=>x.symbol!==row.symbol);else favorites.push({symbol:row.symbol,name:rowName(row),exchange:row.exchange||'',type:row.type||''});saveFavorites();}
+ function toggleFavorite(row){if(!row)return;if(isFavorite(row))favorites=favorites.filter(x=>x.symbol!==row.symbol);else favorites.push({symbol:row.symbol,name:rowName(row),exchange:row.exchange||'',type:row.type||'',board:activeBoard});saveFavorites();}
  function renderChartPicker(){
   const select=$('chartSymbolPicker');if(!select)return;
   const map=new Map();
@@ -500,7 +500,7 @@ th,td{border-bottom-color:#e4e9e5}
   catalogTimer=setTimeout(()=>searchGlobalSymbols(query||boardSeeds[activeBoard]||'A'),350);
  });
 
- $('chartSymbolPicker').addEventListener('change',()=>{const symbol=$('chartSymbolPicker').value;if(!symbol)return;const row=[...currentRows,...favorites].find(x=>x&&x.symbol===symbol);if(row)selectRow(row);});
+ $('chartSymbolPicker').addEventListener('change',()=>{const symbol=$('chartSymbolPicker').value;if(!symbol)return;const row=[...currentRows,...favorites].find(x=>x&&x.symbol===symbol);if(row){if(row.board){activeBoard=row.board;$('symbolTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.board===activeBoard));}if(!currentRows.some(x=>x.symbol===symbol))currentRows=[row,...currentRows];selectRow(row);}});
  $('marketNotes').value=localStorage.getItem('behnjex_private_notes')||'';
  function updateNotes(){const v=$('marketNotes').value;localStorage.setItem('behnjex_private_notes',v);$('notesCount').textContent=fa(v.length)+' / ۵۰۰۰';$('notesStatus').textContent='ذخیره شد روی همین دستگاه';}
  $('marketNotes').addEventListener('input',updateNotes);updateNotes();
