@@ -168,9 +168,9 @@ tbody tr{transition:background .2s}tbody tr:hover{background:#d8b36a0c}
 <div class="wrap">
 <header class="top">
  <div class="brand"><div class="logo">B</div><div><h1>Behnjex</h1><p>پایانه هوشمند پایش بازار سرمایه ایران</p></div></div>
- <div class="topright"><button class="ai-launch" id="openAI" type="button"><span class="ai-gem">✦</span><span>Behnjex AI</span></button><div class="pill" id="marketState">وضعیت بازار: در انتظار داده</div><div class="live"><i class="dot" id="liveDot"></i><span id="clock">--:--:--</span><span>به‌روزرسانی داده: هر ۶۰ ثانیه</span></div></div>
+ <div class="topright"><div class="pill" id="marketState">وضعیت بازار: در انتظار داده</div><div class="live"><i class="dot" id="liveDot"></i><span id="clock">--:--:--</span><span>به‌روزرسانی داده: هر ۶۰ ثانیه</span></div></div>
 </header>
-<section class="hero"><div><div class="eyebrow">داشبورد آموزشی · آشنایی با داده‌های بازار</div><h2>نمای کلی بازار بورس ایران</h2><p>نمایش اطلاعات عمومی بازار؛ بدون توصیه خرید یا فروش</p></div><div class="actions"><button class="btn" id="refreshBtn">↻ بررسی دوباره داده</button><button class="btn" id="settingsBtn">تنظیم منبع داده</button></div></section>
+<section class="hero"><div><div class="eyebrow">داشبورد آموزشی · آشنایی با داده‌های بازار</div><h2>نمای کلی بازار بورس ایران</h2><p>نمایش اطلاعات عمومی بازار؛ بدون توصیه خرید یا فروش</p></div><div class="pill">محیط پایش هوشمند</div></section>
 <div class="notice"><b>وضعیت دریافت داده:</b> داشبورد برای دریافت اطلاعات بازار به سرور Behnjex متصل می‌شود. نتیجه آخرین درخواست در بخش وضعیت منبع داده نمایش داده می‌شود. اگر منبع داده پاسخ ندهد، از نمایش مقادیر ساختگی خودداری می‌شود.</div>
 
 <section class="workspace-grid">
@@ -223,9 +223,26 @@ tbody tr{transition:background .2s}tbody tr:hover{background:#d8b36a0c}
  const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
  function tick(){const d=new Date();$('clock').textContent=new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(d);}
  function marketStatus(){const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tehran',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const p={};parts.forEach(x=>p[x.type]=x.value);const day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday);const mins=Number(p.hour)*60+Number(p.minute);const open=(day===6||day<=3)&&mins>=9*60&&mins<12*60+30;$('marketState').textContent=open?'ساعات معمول بازار تهران':'خارج از ساعات معمول معاملات';$('liveDot').style.background=open?'#29c995':'#e8b85d';}
- let fetching=false; let allStocks=[]; function renderStocks(){const q=$('stockSearch').value.trim().toLocaleLowerCase('fa');const mode=$('stockSort').value;let list=allStocks.filter(s=>String(s.symbol||'').toLocaleLowerCase('fa').includes(q)||String(s.name||'').toLocaleLowerCase('fa').includes(q));if(mode==='change')list.sort((a,b)=>(parseFloat(String(b.change||0).replace('%',''))||0)-(parseFloat(String(a.change||0).replace('%',''))||0));else if(mode==='price')list.sort((a,b)=>(Number(b.price)||0)-(Number(a.price)||0));else list.sort((a,b)=>String(a.symbol||'').localeCompare(String(b.symbol||''),'fa'));$('stockCount').textContent=fa(list.length)+' نماد از '+fa(allStocks.length)+' نماد';$('stocks').innerHTML=list.length?list.map(s=>'<tr><td>'+safe(s.symbol||'—')+'</td><td>'+safe(s.name||'')+'</td><td>'+(s.price==null?'—':fa(s.price))+'</td><td class="'+(String(s.change||'').includes('-')?'down':'up')+'">'+(s.change==null?'—':safe(String(s.change)))+'</td><td><span class="tag">'+safe(s.status||'داده دریافتی')+'</span></td></tr>').join(''):'<tr><td colspan="5" class="muted">نمادی با این جست‌وجو پیدا نشد.</td></tr>'; } $('stockSearch').addEventListener('input',renderStocks);$('stockSort').addEventListener('change',renderStocks); async function refresh(){if(fetching)return;const endpoint="https://behnjex-api.alisanjooui9.workers.dev/api/market";$('lastFetch').textContent=new Intl.DateTimeFormat('fa-IR',{dateStyle:'short',timeStyle:'medium'}).format(new Date());fetching=true;try{const res=await fetch(endpoint,{cache:'no-store'});const data=await res.json().catch(()=>({}));if(!res.ok||data.success===false)throw new Error(data.error||("HTTP "+res.status));if(data.index&&data.index.all!==null)$('indexAll').textContent=fa(data.index.all);if(data.index&&data.index.equal!==null)$('indexEqual').textContent=fa(data.index.equal);if(data.tradeValue!==null&&data.tradeValue!==undefined)$('tradeValue').textContent=fa(data.tradeValue);if(data.realMoney!==null&&data.realMoney!==undefined)$('realMoney').textContent=fa(data.realMoney);if(Array.isArray(data.stocks)){allStocks=data.stocks;renderStocks();}if(data.markets){window.__lastMarkets=data.markets;window.__marketSource=data.source||'Tindex';renderMarketBoards(data.markets);$('marketUpdated').textContent='بروزرسانی: '+new Intl.DateTimeFormat('fa-IR',{timeStyle:'short'}).format(new Date(data.timestamp||Date.now()));}$('sourceStatus').textContent=data.markets?'اتصال موفق · ارز، طلا و رمزارز از Tindex':(Array.isArray(data.stocks)?('دریافت '+fa(data.stocks.length)+' نماد از سرور Behnjex'):'اتصال برقرار شد؛ داده نمادها موجود نیست');}catch(e){$('sourceStatus').textContent=e.message==="MARKET_SOURCE_NOT_CONFIGURED"?"سرور آماده است؛ منبع داده بازار هنوز تنظیم نشده.":"خطا در دریافت داده: "+e.message;}finally{fetching=false;}}
 
-
+ let fetching=false;
+ async function refresh(){
+  if(fetching)return;
+  fetching=true;
+  const stamp=new Intl.DateTimeFormat('fa-IR',{dateStyle:'short',timeStyle:'short'}).format(new Date());
+  $('marketUpdated').textContent='در حال بروزرسانی…';
+  try{
+   const res=await fetch('https://behnjex-api.alisanjooui9.workers.dev/api/market',{cache:'no-store'});
+   const data=await res.json().catch(()=>({}));
+   if(!res.ok||data.success===false)throw new Error(data.error||('HTTP '+res.status));
+   if(data.markets){
+    window.__lastMarkets=data.markets;window.__marketSource=data.source||'Tindex';
+    renderMarketBoards(data.markets);
+    $('marketUpdated').textContent='آخرین دریافت: '+stamp;
+   }else throw new Error('ساختار داده بازار در پاسخ سرور وجود ندارد');
+  }catch(e){$('marketUpdated').textContent='خطا در دریافت داده';$('symbolRows').innerHTML='<tr><td colspan="3" class="muted">'+safe(e.message)+'</td></tr>';}
+  finally{fetching=false;}
+ }
+ $('refreshBtn').addEventListener('click',refresh);
  let activeBoard='currency',currentRows=[];
  function marketValue(row,keys){for(const k of keys){if(row&&row[k]!==undefined&&row[k]!==null&&row[k]!=='')return row[k];}return null;}
  function marketTime(row){const v=marketValue(row,['updated_at','updatedAt','last_updated','lastUpdated','timestamp','time']);if(!v)return '';const d=new Date(v);return Number.isNaN(d.getTime())?String(v):new Intl.DateTimeFormat('fa-IR',{dateStyle:'short',timeStyle:'short'}).format(d);}
@@ -272,9 +289,6 @@ tbody tr{transition:background .2s}tbody tr:hover{background:#d8b36a0c}
  function updateNotes(){const v=$('marketNotes').value;localStorage.setItem('behnjex_private_notes',v);$('notesCount').textContent=fa(v.length)+' / ۵۰۰۰';$('notesStatus').textContent='ذخیره شد روی همین دستگاه';}
  $('marketNotes').addEventListener('input',updateNotes);updateNotes();
  function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
- $('saveSettings').addEventListener('click',()=>{localStorage.setItem('bv_risk',$('risk').value);localStorage.setItem('bv_horizon',$('horizon').value);refresh();});
- $('refreshBtn').addEventListener('click',refresh);$('settingsBtn').addEventListener('click',()=>$('risk').focus());
- $('risk').value=localStorage.getItem('bv_risk')||'متوسط';$('horizon').value=localStorage.getItem('bv_horizon')||'۲ تا ۵ سال';
 
  const overlay=$('aiOverlay'), messagesBox=$('aiMessages'), aiInput=$('aiInput'), aiForm=$('aiForm'), aiSend=$('aiSend');
  let chatHistory=[];
