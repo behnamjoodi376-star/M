@@ -399,7 +399,8 @@ th,td{border-bottom-color:#e4e9e5}
  
  let catalogTimer=null,catalogRequest=0;
  async function searchGlobalSymbols(query){
-  const requestId=++catalogRequest;\n  const catalogType=activeBoard==='tdcrypto'?'crypto':activeBoard;
+  const requestId=++catalogRequest;
+  const catalogType=activeBoard==='tdcrypto'?'crypto':activeBoard;
   $('symbolRows').innerHTML='<tr><td colspan="3" class="muted">در حال جست‌وجوی نمادهای جهانی…</td></tr>';
   try{
    const response=await fetch('https://behnjex-api.alisanjooui9.workers.dev/api/catalog?type='+encodeURIComponent(catalogType)+'&query='+encodeURIComponent(query),{cache:'no-store'});
