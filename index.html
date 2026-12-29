@@ -286,7 +286,7 @@ th,td{border-bottom-color:#e4e9e5}
  <section class="card chart-panel">
   <div class="sectionhead"><div><span class="panel-kicker">LIVE CHART</span><h3>نمودار تغییرات</h3></div><span class="chart-live"><i></i> نمای داده دریافتی</span></div>
   <div class="chart-asset"><div><strong id="chartAssetName">—</strong><small id="chartAssetMeta">یک دارایی از دیده‌بان انتخاب کن</small></div><b id="chartAssetPrice">—</b></div>
-  <div class="chart-stage"><div class="chart-gridlines"></div><svg id="assetChart" viewBox="0 0 720 250" preserveAspectRatio="none" role="img" aria-label="نمودار تغییرات دارایی"><path id="chartArea" d="" fill="url(#chartFill)"></path><path id="chartLine" d="" fill="none" stroke="#d8b36a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d8b36a" stop-opacity=".28"/><stop offset="1" stop-color="#d8b36a" stop-opacity="0"/></linearGradient></defs></svg><div class="chart-empty" id="chartEmpty">برای این دارایی دادهٔ نموداری موجود نیست.</div></div>
+  <div class="chart-stage"><div class="chart-gridlines"></div><svg id="assetChart" viewBox="0 0 720 250" preserveAspectRatio="none" role="img" aria-label="نمودار تغییرات دارایی"><g id="candleLayer"></g><path id="chartArea" d="" fill="url(#chartFill)" style="display:none"></path><path id="chartLine" d="" fill="none" stroke="#d8b36a" stroke-width="3" style="display:none"></path><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d8b36a" stop-opacity=".28"/><stop offset="1" stop-color="#d8b36a" stop-opacity="0"/></linearGradient></defs></svg><div class="chart-empty" id="chartEmpty">برای این دارایی دادهٔ نموداری موجود نیست.</div></div>
   <div class="chart-bottom"><span>منبع: Behnjex Data Engine</span><span id="chartPointCount">نمودار بر اساس نقاط دریافتی</span></div>
  </section>
  <section class="card notes-panel">
@@ -420,13 +420,23 @@ th,td{border-bottom-color:#e4e9e5}
  }
  function drawAssetChart(row){
   const raw=marketValue(row,['spark','sparkline','history','series','points','chart']);
-  const values=Array.isArray(raw)?raw.map(v=>typeof v==='object'?Number(marketValue(v,['value','price','close'])):Number(v)).filter(Number.isFinite):[];
-  const line=$('chartLine'),area=$('chartArea'),empty=$('chartEmpty');
-  if(values.length<2){line.setAttribute('d','');area.setAttribute('d','');empty.style.display='grid';$('chartPointCount').textContent='داده تاریخی کافی نیست';return;}
-  const min=Math.min(...values),max=Math.max(...values),range=max-min||1;
-  const pts=values.map((v,i)=>[18+i*(684/(values.length-1)),220-((v-min)/range)*190]);
-  const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
-  line.setAttribute('d',d);area.setAttribute('d',d+' L 702 245 L 18 245 Z');empty.style.display='none';$('chartPointCount').textContent=fa(values.length)+' نقطه داده دریافتی';
+  const values=Array.isArray(raw)?raw:((raw&&Array.isArray(raw.values))?raw.values:[]);
+  const layer=$('candleLayer'),line=$('chartLine'),area=$('chartArea'),empty=$('chartEmpty');
+  if(!layer)return;
+  layer.replaceChildren();line.setAttribute('d','');area.setAttribute('d','');
+  const candles=values.map(v=>({open:Number(v&&v.open),high:Number(v&&v.high),low:Number(v&&v.low),close:Number(v&&v.close)})).filter(v=>[v.open,v.high,v.low,v.close].every(Number.isFinite));
+  if(candles.length<2){empty.style.display='grid';empty.textContent='دادهٔ کندلی OHLC برای این نماد در دسترس نیست.';$('chartPointCount').textContent='اطلاعات باز، بالا، پایین و بسته‌شدن دریافت نشد';return;}
+  const min=Math.min(...candles.map(v=>v.low)),max=Math.max(...candles.map(v=>v.high)),range=max-min||1;
+  const xStep=684/candles.length,bodyWidth=Math.max(3,Math.min(13,xStep*.58));
+  const y=v=>220-((v-min)/range)*190,ns='http://www.w3.org/2000/svg';
+  candles.forEach((v,i)=>{
+   const x=18+xStep*(i+.5),up=v.close>=v.open,color=up?'#15966b':'#d65b57';
+   const wick=document.createElementNS(ns,'line');wick.setAttribute('x1',x);wick.setAttribute('x2',x);wick.setAttribute('y1',y(v.high));wick.setAttribute('y2',y(v.low));wick.setAttribute('stroke',color);wick.setAttribute('stroke-width','1.5');
+   const body=document.createElementNS(ns,'rect'),top=y(Math.max(v.open,v.close)),bottom=y(Math.min(v.open,v.close));
+   body.setAttribute('x',x-bodyWidth/2);body.setAttribute('y',top);body.setAttribute('width',bodyWidth);body.setAttribute('height',Math.max(1.5,bottom-top));body.setAttribute('rx','1');body.setAttribute('fill',color);
+   layer.append(wick,body);
+  });
+  empty.style.display='none';$('chartPointCount').textContent=fa(candles.length)+' کندل روزانه · سبز: صعودی · قرمز: نزولی';
  }
  function renderMarketBoards(markets){
   const entries=[['stocks','سهام و شرکت‌ها'],['forex','فارکس جهانی'],['currency','ارزهای منتخب'],['gold','طلا و فلزات'],['tdcrypto','رمزارز جهانی'],['crypto','رمزارزهای منتخب'],['etf','صندوق‌های ETF'],['commodities','کالاها']];
